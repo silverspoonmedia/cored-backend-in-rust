@@ -1,0 +1,46 @@
+---
+description: Project-wide baseline for this API-only Laravel for Rust app - layout, commands, core conventions, and rule map
+alwaysApply: true
+---
+
+# Laravel for Rust Application
+
+API-only Laravel for Rust application. Endpoints answer with JSON; there is no Inertia/React frontend or Vite build. See `cursor-rules-index.mdc` for every rule and when to read it.
+
+## Project Layout
+
+- `src/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
+- `src/routes/` — Route definitions (`web.rs` for the JSON root and fallback, `api.rs` for `/api` endpoints).
+- `src/http/handlers/` — Request handlers organized by resource.
+- `src/models/` — Database models and factories.
+- `src/config/` — Application configuration structs.
+- `src/console/` — Console commands.
+- `src/events/` & `src/listeners/` — Application events and listeners.
+- `database/migrations/` — SQL migrations.
+- `tests/` — Feature and direct component tests (`#[laravel::test]`).
+
+## Commands
+
+- Run tests: `cargo test` (filter by name, e.g. `cargo test posts`)
+- Run server, queue worker, and reload on change: `laravel dev` (runs `npm run dev`, which is `npm run dev:server` + `npm run dev:queue`)
+- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
+- Lint Rust: `cargo clippy --all-targets`
+- Format Rust: `cargo fmt`
+
+## Conventions
+
+- Check sibling files before adding code and match the application's existing patterns. Be disciplined about new folders—organize by domain, keep a model's factory and policy in the model file, and group small sets of events or listeners together.
+- Write expressive, direct, idiomatic Rust: clear domain names, short cohesive functions, shallow structure, no speculative abstractions.
+- Endpoints live in `src/routes/api.rs` (served under `/api`) and return JSON; register new handlers in `src/http/handlers/`. Do not add Inertia, template rendering, or frontend build tooling.
+- Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
+- `.cursor/rules/` is the single source of project guidance. `AGENTS.md` and `.agents/skills/` are pointer stubs; never copy rule content into them.
+
+## Domain Rules
+
+- `laravel-rust-backend` — Framework docs lookup, code philosophy, handlers, action functions, framework idioms.
+- `models-and-database` — Models, typed queries, relationships, migrations, factories.
+- `validation-and-input` — `Valid<T>`, `Query<T>`, validation rules, authorization hooks.
+- `auth-and-authorization` — Guards, auth pages, `#[policy]` structs, permission checks.
+- `queues-and-workflows` — Jobs, workflows, events, listeners, scheduling.
+- `testing` — Feature tests, factories, fakes, direct job and schedule tests.
+- `upgrading-laravel-rust` — Upgrading `laravel-rust` using the bundled `docs/upgrade.md`.

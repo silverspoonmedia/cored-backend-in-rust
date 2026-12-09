@@ -1,9 +1,10 @@
 use laravel::prelude::*;
-
-use crate::http::handlers::welcome;
+use serde_json::json;
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", async || {
+        Json(json!({ "name": "cored-backend-in-rust", "laravel": laravel::VERSION }))
+    });
 
     route.fallback(async || laravel::abort(404));
 }

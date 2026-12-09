@@ -1,0 +1,20 @@
+---
+description: Index of every Cursor Rule in this project - what each rule covers, its scope, and when to read it. Check here first when adding or replacing guidance.
+alwaysApply: true
+---
+
+# Cursor Rules Index
+
+`.cursor/rules/` is the single source of project guidance ("memory"). `AGENTS.md` and `.agents/skills/` are pointer stubs. A new rule is not effective until it is listed here.
+
+| Rule | Applies | Read when |
+| --- | --- | --- |
+| `laravel-rust-app` | always | Any session; project layout, commands, baseline conventions |
+| `laravel-rust-backend` | always | Any backend code; docs lookup, handler and action structure, idioms |
+| `models-and-database` | `src/models/**`, `database/**` | Models, queries, relationships, migrations, factories |
+| `validation-and-input` | `src/http/handlers/**`, `src/rules*` | Request bodies, query filters, validation rules |
+| `auth-and-authorization` | `src/app.rs`, auth middleware, models, auth handlers | Login flows, guards, policies, permission checks |
+| `queues-and-workflows` | `src/jobs/**`, `src/workflows/**`, `src/events/**`, `src/listeners/**`, `src/console/**` | Jobs, workflows, events, listeners, scheduling |
+| `testing` | `tests/**`, `src/testing.rs` | Writing or changing tests |
+| `upgrading-laravel-rust` | `Cargo.toml`, `Cargo.lock` | Upgrading `laravel-rust` (also on request) |
+| `cursor-rules-conventions` | `.cursor/rules/**` | Adding, editing, or retiring a rule |
