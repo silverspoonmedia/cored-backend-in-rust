@@ -1,0 +1,35 @@
+---
+description: How to author, scope, and retire Cursor Rules in this project so they stay a clean, non-duplicated memory for implementation work
+globs: .cursor/rules/**
+alwaysApply: false
+---
+
+# Authoring Cursor Rules
+
+Rules are this project's persistent memory: decisions, conventions, and constraints that must hold in every implementation. Keep them few, scoped, and non-overlapping.
+
+## Layers
+
+| Layer | Frontmatter | Use for |
+| --- | --- | --- |
+| Global | `alwaysApply: true` | Project layout, hard prohibitions, baseline conventions that apply everywhere |
+| Domain convention | `globs: <patterns>` | Conventions that only matter while editing those files |
+| On request | `description` only, `alwaysApply: false`, no `globs` | Playbooks invoked deliberately (upgrade, incident investigation) |
+
+Pick the narrowest layer that still reaches the code it governs. A rule that only matters for `resources/js/` must not be `alwaysApply`.
+
+## Writing Rules
+
+- One concern per file, under 200 lines; split when a rule starts covering unrelated areas.
+- `description` states *when* to use the rule, not just the topic.
+- Give at least one concrete snippet or command when the rule makes a claim about code shape.
+- Never restate another rule. Reference it: "see the `testing` rule".
+- Never copy rule content into `AGENTS.md` or `.agents/skills/*`—those are pointer stubs.
+- Fix drift by editing the rule; do not add a second rule that contradicts the first.
+
+## Lifecycle
+
+- Every new rule takes a slot in `cursor-rules-index.mdc` in the same change.
+- When guidance no longer matches the code, update the existing rule before adding anything new.
+- Delete rules that no longer apply instead of leaving them `alwaysApply: true`. Stale always-on context is the most expensive kind.
+- Rule bodies are not loaded automatically—only `alwaysApply` rules and glob matches are. Anything an agent must know without being asked goes in a global rule.

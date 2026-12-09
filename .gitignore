@@ -5,7 +5,8 @@
 .env.production
 /.cargo/config.local.toml
 /.codex
-/.cursor/
+/.cursor/*
+!/.cursor/rules/
 /.idea
 /.nova
 /.vite
