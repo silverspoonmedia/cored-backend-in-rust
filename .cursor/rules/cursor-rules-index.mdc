@@ -16,6 +16,5 @@ alwaysApply: true
 | `auth-and-authorization` | `src/app.rs`, auth middleware, models, auth handlers | Login flows, guards, policies, permission checks |
 | `queues-and-workflows` | `src/jobs/**`, `src/workflows/**`, `src/events/**`, `src/listeners/**`, `src/console/**` | Jobs, workflows, events, listeners, scheduling |
 | `testing` | `tests/**`, `src/testing.rs` | Writing or changing tests |
-| `inertia-frontend` | `resources/js/**`, `resources/css/**`, `resources/views/**`, Vite config | Inertia pages, forms, shared props, styling |
 | `upgrading-laravel-rust` | `Cargo.toml`, `Cargo.lock` | Upgrading `laravel-rust` (also on request) |
 | `cursor-rules-conventions` | `.cursor/rules/**` | Adding, editing, or retiring a rule |

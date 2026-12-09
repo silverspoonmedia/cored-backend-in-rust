@@ -28,7 +28,7 @@ Start with `<docs>/documentation.md` for the full table of contents, or open the
 | Auth, authorization, verification, passwords | `authentication.md`, `authorization.md`, `verification.md`, `passwords.md` |
 | Queues, events, mail, notifications, scheduling, workflows | `queues.md`, `events.md`, `mail.md`, `notifications.md`, `scheduling.md`, `workflows.md` |
 | Cache, session, storage, HTTP client, rate limiting | `cache.md`, `session.md`, `filesystem.md`, `http-client.md`, `rate-limiting.md` |
-| Inertia, views, head metadata | `inertia.md`, `views.md`, `head.md` |
+| Head metadata | `head.md` |
 | Time, strings, console commands | `time.md`, `strings.md`, `console.md` |
 | Testing | `testing.md` |
 
@@ -52,9 +52,9 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 
 | Thing | Location |
 | --- | --- |
-| Routes & rate limiters | `src/routes/` (`web.rs`, `api.rs`, `channels.rs`), or `src/app.rs` for global rate limiters |
+| Routes & rate limiters | `src/routes/` (`web.rs`, `api.rs`), or `src/app.rs` for global rate limiters |
 | Resource handlers | `src/http/handlers/` |
-| Reusable HTTP middleware | `src/http/middleware/` |
+| Reusable HTTP middleware | `src/http/middleware/` (create the module when the first middleware is added) |
 | Custom validation rules | Inline in the handler file if used once; `src/rules.rs` or `src/rules/` if reused |
 | Models, factories & policies | `src/models/` (keep each model's factory, enums, and policy in the model's file) |
 | Reusable domain actions | `src/actions/` (group by domain as it grows, e.g., `src/actions/billing/`) |
@@ -67,6 +67,8 @@ Write idiomatic Rust guided by Laravel's emphasis on clarity and developer ergon
 | Console commands & schedule | `src/console/` (`src/console/mod.rs` for the schedule) |
 | Container services & API clients | `src/services/` |
 | Shared value objects, enums, custom errors & custom drivers | `src/support/` (organized by domain when needed, e.g., `src/support/billing/`) |
+
+Everything this application serves is a JSON response from `src/routes/api.rs` (under `/api`) or `src/routes/web.rs`; there is no Inertia, template rendering, or frontend build.
 
 ## 3. Resource-Oriented, Lean Handlers
 
@@ -98,12 +100,11 @@ A handler should read like a short summary of the HTTP exchange:
 1. Receive typed inputs via handler arguments: route model binding (`post: Post`), validated body input (`Valid(input): Valid<NewPost>` with `#[laravel::input]`; body only, or `request.parse()`), query parameters (`Query(filters): Query<PostFilters>` with `#[laravel::query]`; query string only, or `request.query()`), authenticated user (`Authenticated(user): Authenticated<User>`), or container services (`Inject(billing): Inject<Billing>`).
 2. Authorize via policies/gates or `#[validate(...)]` rules on the input struct.
 3. Perform the action—a model operation (`create!`, `update!`, `delete`), a focused domain function/service, or dispatching a job/event/mail.
-4. Return the response—`inertia::render(...)`, `redirect!(...)`, or JSON.
+4. Return the response—JSON (`Json(json!(...))` or a serializable struct), a status code, or `NoContent` for `DELETE`.
 
 Push reusable multi-step domain operations into single-purpose actions under `src/actions/` (grouped by domain as needed, e.g., `src/actions/billing/`), and push external API calls or slow side effects into jobs (`src/jobs/`) or services (`src/services/`) rather than growing handler bodies.
 
 ```rust
-use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
@@ -118,23 +119,23 @@ pub struct NewPost {
     pub body: String,
 }
 
-pub async fn index() -> laravel::Result<Page> {
+pub async fn index() -> laravel::Result<Json<Vec<Post>>> {
     let posts = Post::query().latest(Post::created_at).get().await?;
 
-    Ok(inertia::render("Posts/Index", props! { posts }))
+    Ok(Json(posts))
 }
 
-pub async fn show(post: Post) -> Page {
-    inertia::render("Posts/Show", props! { post })
+pub async fn show(post: Post) -> Json<Post> {
+    Json(post)
 }
 
 pub async fn store(
     Authenticated(user): Authenticated<User>,
     Valid(input): Valid<NewPost>,
-) -> laravel::Result<Redirect> {
+) -> laravel::Result<Created<Post>> {
     let post = create!(Post { user: &user, ..input }).await?;
 
-    Ok(redirect!(show, &post))
+    Ok(Created::new(post))
 }
 ```
 
@@ -162,10 +163,10 @@ pub async fn publish_post(mut post: Post) -> laravel::Result<Post> {
 Then call it cleanly from a handler, job, or command:
 
 ```rust
-pub async fn store(post: Post) -> laravel::Result<Redirect> {
+pub async fn store(post: Post) -> laravel::Result<Json<Post>> {
     let post = actions::publish_post(post).await?;
 
-    Ok(redirect!(posts::show, &post))
+    Ok(Json(post))
 }
 ```
 
