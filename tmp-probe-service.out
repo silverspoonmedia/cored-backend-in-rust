@@ -1,0 +1,56 @@
+﻿step 0 8000 GET    /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step 0 8001 GET    /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step 1 8000 GET    /api/v1/services -> 401 {"status":"error","message":"Token is invalid."}
+step 1 8001 GET    /api/v1/services -> 401 {"status":"error","message":"Token is invalid."}
+step 2 8000 GET    /api/v1/services?page=1 -> 401 {"status":"error","message":"Bearer token is required."}
+step 2 8001 GET    /api/v1/services?page=1 -> 401 {"status":"error","message":"Bearer token is required."}
+step 3 8000 GET    /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step 3 8001 GET    /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step 4 8000 GET    /api/v1/services -> 200 {"status":"success","message":"Services retrieved successfully.","data":[]}
+step 4 8001 GET    /api/v1/services -> 200 {"status":"success","message":"Services retrieved successfully.","data":[]}
+step 5 8000 GET    /api/v1/services?page=1 -> 200 {"status":"success","message":"Services retrieved successfully.","data":{"items":[],"pagination":{"current_page":1,"last_page":1,"per_page":10,"total":0,"has_more":false}}}
+step 5 8001 GET    /api/v1/services?page=1 -> 200 {"status":"success","message":"Services retrieved successfully.","data":{"items":[],"pagination":{"current_page":1,"last_page":1,"per_page":10,"total":0,"has_more":false}}}
+step 6 8000 GET    /api/v1/services/options -> 401 {"status":"error","message":"Bearer token is required."}
+step 6 8001 GET    /api/v1/services/options -> 401 {"status":"error","message":"Bearer token is required."}
+step 7 8000 GET    /api/v1/services/options -> 200 {"status":"success","message":"Service options retrieved successfully.","data":{"billing_intervals":["monthly","quarterly","yearly","once"],"plan_kinds":["main","addon"],"statuses":["draft","active","archived"],"purchase_max_quantity":99}}
+step 7 8001 GET    /api/v1/services/options -> 200 {"status":"success","message":"Service options retrieved successfully.","data":{"billing_intervals":["monthly","quarterly","yearly","once"],"plan_kinds":["main","addon"],"statuses":["draft","active","archived"],"purchase_max_quantity":99}}
+step 8 8000 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step 8 8001 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step 9 8000 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step 9 8001 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step10 8000 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step10 8001 GET    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step11 8000 POST   /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step11 8001 POST   /api/v1/services -> 401 {"status":"error","message":"Bearer token is required."}
+step12 8000 POST   /api/v1/services -> 401 {"status":"error","message":"Token is invalid."}
+step12 8001 POST   /api/v1/services -> 401 {"status":"error","message":"Token is invalid."}
+step13 8000 POST   /api/v1/services -> 403 {"status":"error","message":"You are not allowed to perform this action on services."}
+step13 8001 POST   /api/v1/services -> 403 {"status":"error","message":"You are not allowed to perform this action on services."}
+step14 8000 PUT    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step14 8001 PUT    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step15 8000 PUT    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step15 8001 PUT    /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step16 8000 DELETE /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step16 8001 DELETE /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step17 8000 DELETE /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step17 8001 DELETE /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step18 8000 POST   /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout -> 404 {"status":"error","message":"Data not found."}
+step18 8001 POST   /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout -> 404 {"status":"error","message":"Data not found."}
+step19 8000 POST   /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout -> 404 {"status":"error","message":"Data not found."}
+step19 8001 POST   /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout -> 404 {"status":"error","message":"Data not found."}
+step20 8000 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 401 {"status":"error","message":"Bearer token is required."}
+step20 8001 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 401 {"status":"error","message":"Bearer token is required."}
+step21 8000 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 401 {"status":"error","message":"Token is invalid."}
+step21 8001 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 401 {"status":"error","message":"Token is invalid."}
+step22 8000 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step22 8001 GET    /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388 -> 404 {"status":"error","message":"Data not found."}
+step23 8000 GET    /api/v1/service-purchases/abc -> 404 {"status":"error","message":"Resource not found."}
+step23 8001 GET    /api/v1/service-purchases/abc -> 404 {"status":"error","message":"Resource not found."}
+step24 8000 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}
+step24 8001 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}
+step25 8000 PATCH  /api/v1/service-purchases/abc/quantity -> 404 {"status":"error","message":"Resource not found."}
+step25 8001 PATCH  /api/v1/service-purchases/abc/quantity -> 404 {"status":"error","message":"Resource not found."}
+step26 8000 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}
+step26 8001 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}
+step27 8000 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}
+step27 8001 PATCH  /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity -> 404 {"status":"error","message":"Data not found."}

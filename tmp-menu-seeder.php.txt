@@ -1,0 +1,262 @@
+﻿    private function sidebarTree(): array
+    {
+        $managementRoles = ['Root', 'Admin', 'Moderator', 'Management'];
+        $adminRoles = ['Root', 'Admin'];
+
+        return [
+            [
+                'key' => 'workspace',
+                'name' => $this->translations('Workspace', 'Ruang Kerja'),
+                'type' => 'h',
+                'children' => [
+                    [
+                        'key' => 'workspace.dashboard',
+                        'name' => $this->translations('Dashboard', 'Beranda'),
+                        'icon' => 'bi bi-speedometer2',
+                        'route' => 'dashboard',
+                        'type' => 'p',
+                    ],
+                    [
+                        'key' => 'workspace.notifications',
+                        'name' => $this->translations('Notifications', 'Notifikasi'),
+                        'icon' => 'bi bi-bell',
+                        'route' => 'notifications.index',
+                        'type' => 'p',
+                    ],
+                    [
+                        'key' => 'workspace.services',
+                        'name' => $this->translations('Services', 'Layanan'),
+                        'icon' => 'bi bi-box-seam',
+                        'route' => 'services.index',
+                        'type' => 'p',
+                    ],
+                ],
+            ],
+            [
+                // Products is a placement group: a product domain contributes its
+                // nodes here (see MenuContributor); with none installed it drops.
+                'key' => 'products',
+                'name' => $this->translations('Products', 'Produk'),
+                'type' => 'h',
+                'drop_when_empty' => true,
+                'children' => [],
+            ],
+            [
+                'key' => 'administration',
+                'name' => $this->translations('Administration', 'Administrasi'),
+                'type' => 'h',
+                'children' => [
+                    [
+                        'key' => 'administration.access-control',
+                        'name' => $this->translations('Access control', 'Kontrol akses'),
+                        'icon' => 'bi bi-people',
+                        'type' => 'p',
+                        'roles' => $managementRoles,
+                        'children' => [
+                            [
+                                'key' => 'administration.access-control.users',
+                                'name' => $this->translations('User management', 'Manajemen Pengguna'),
+                                'icon' => 'bi bi-people',
+                                'route' => 'users.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.access-control.activations',
+                                'name' => $this->translations('Product activations', 'Aktivasi Produk'),
+                                'icon' => 'bi bi-toggle-on',
+                                'route' => 'product-activations.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.access-control.domain-access',
+                                'name' => $this->translations('Product domain access', 'Akses Domain Produk'),
+                                'icon' => 'bi bi-shield-lock',
+                                'route' => 'domain-access.index',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'administration.payments',
+                        'name' => $this->translations('Payments', 'Pembayaran'),
+                        'icon' => 'bi bi-credit-card',
+                        'type' => 'p',
+                        'roles' => $managementRoles,
+                        'children' => [
+                            [
+                                'key' => 'administration.payments.income',
+                                'name' => $this->translations('Payment income', 'Pendapatan pembayaran'),
+                                'icon' => 'bi bi-graph-up-arrow',
+                                'route' => 'payments.income.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.payments.invoices',
+                                'name' => $this->translations('Invoices', 'Invoice'),
+                                'icon' => 'bi bi-receipt',
+                                'route' => 'invoices.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.payments.subscriptions',
+                                'name' => $this->translations('Subscriptions', 'Langganan'),
+                                'icon' => 'bi bi-arrow-repeat',
+                                'route' => 'subscriptions.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.payments.channels',
+                                'name' => $this->translations('Payment channels', 'Channel pembayaran'),
+                                'icon' => 'bi bi-credit-card-2-front',
+                                'route' => 'payment-channels.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.payments.gateways',
+                                'name' => $this->translations('Payment gateways', 'Payment gateway'),
+                                'icon' => 'bi bi-diagram-3',
+                                'route' => 'payment-gateways.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'administration.inference',
+                        'name' => $this->translations('Inference', 'Inferensi'),
+                        'icon' => 'bi bi-cpu',
+                        'type' => 'p',
+                        'roles' => $managementRoles,
+                        'children' => [
+                            [
+                                'key' => 'administration.inference.model-cards',
+                                'name' => $this->translations('Model catalog', 'Katalog model'),
+                                'icon' => 'bi bi-boxes',
+                                'route' => 'inference.model-cards.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.inference.providers',
+                                'name' => $this->translations('Providers', 'Provider'),
+                                'icon' => 'bi bi-hdd-network',
+                                'route' => 'inference.providers.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.inference.usage-events',
+                                'name' => $this->translations('Usage events', 'Event penggunaan'),
+                                'icon' => 'bi bi-graph-up',
+                                'route' => 'inference.usage-events.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'administration.ai-connections',
+                        'name' => $this->translations('AI connections', 'Koneksi AI'),
+                        'icon' => 'bi bi-plug',
+                        'route' => 'ai.connections.index',
+                        'type' => 'p',
+                        'roles' => $managementRoles,
+                    ],
+                    [
+                        'key' => 'administration.monitoring',
+                        'name' => $this->translations('Monitoring', 'Pemantauan'),
+                        'icon' => 'bi bi-activity',
+                        'type' => 'p',
+                        'roles' => $adminRoles,
+                        'children' => [
+                            [
+                                'key' => 'administration.monitoring.activity-log',
+                                'name' => $this->translations('Activity log', 'Log Aktivitas'),
+                                'icon' => 'bi bi-journal-text',
+                                'route' => 'activity-logs.index',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                            [
+                                'key' => 'administration.monitoring.error-log',
+                                'name' => $this->translations('Error log', 'Log Error'),
+                                'icon' => 'bi bi-bug',
+                                'route' => 'error-logs.index',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'settings',
+                        'name' => $this->translations('Settings', 'Pengaturan'),
+                        'icon' => 'bi bi-gear',
+                        'type' => 'p',
+                        'roles' => $adminRoles,
+                        'children' => [
+                            [
+                                'key' => 'settings.platform',
+                                'name' => $this->translations('Platform', 'Platform'),
+                                'icon' => 'bi bi-sliders',
+                                'route' => 'settings.platform',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                            [
+                                'key' => 'settings.notification-audiences',
+                                'name' => $this->translations('Notification audiences', 'Audiens notifikasi'),
+                                'icon' => 'bi bi-bell',
+                                'route' => 'notification-audiences.index',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                            [
+                                'key' => 'settings.currencies',
+                                'name' => $this->translations('Currencies', 'Mata uang'),
+                                'icon' => 'bi bi-currency-exchange',
+                                'route' => 'currencies.index',
+                                'type' => 'c',
+                                'roles' => $adminRoles,
+                            ],
+                        ],
+                    ],
+                    [
+                        'key' => 'administration.navigation',
+                        'name' => $this->translations('Navigation', 'Navigasi'),
+                        'icon' => 'bi bi-list-nested',
+                        'type' => 'p',
+                        'roles' => $managementRoles,
+                        'children' => [
+                            [
+                                'key' => 'administration.navigation.menu-list',
+                                'name' => $this->translations('Menu list', 'Daftar Menu'),
+                                'icon' => 'bi bi-list-ul',
+                                'route' => 'menus.index',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                            [
+                                'key' => 'administration.navigation.trashed',
+                                'name' => $this->translations('Trashed menus', 'Menu Terhapus'),
+                                'icon' => 'bi bi-trash',
+                                'route' => 'menus.trashed',
+                                'type' => 'c',
+                                'roles' => $managementRoles,
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */

@@ -1,0 +1,619 @@
+﻿cargo :    Compiling core-billing v0.1.0 
+(C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-billing)
+At line:1 char:75
++ ... ject\rust\cored-backend-in-rust'; cargo test --workspace 2>&1 | Out-F ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling co...s\core-billing):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling core-platform v0.1.0 
+(C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-platform)
+   Compiling cored-backend-in-rust v0.1.0 (C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\app)
+   Compiling seed v0.1.0 (C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\tools\seed)
+   Compiling core-audit v0.1.0 (C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-audit)
+   Compiling core-navigation v0.1.0 
+(C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-navigation)
+   Compiling core-notification v0.1.0 
+(C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-notification)
+   Compiling core-ai v0.1.0 (C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-ai)
+warning: unused dependency `core-platform`
+  --> crates\core-ai\Cargo.toml:11:1
+   |
+11 | core-platform = { workspace = true }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `core-platform`
+warning: `core-ai` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 24s
+     Running unittests src\lib.rs (target\debug\build\core-ai/75329fec2b792a49\out\core_ai-75329fec2b792a49.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\build\core-audit/f0894c961f7a0b0c\out\core_audit-f0894c961f7a0b0c.exe)
+
+running 12 tests
+test error_support::tests::long_hex_runs_become_hash_placeholders ... ok
+test error_support::tests::normalization_replaces_identifiers_in_php_order ... ok
+test error_support::tests::redaction_is_recursive_and_case_insensitive ... ok
+test error_support::tests::an_oversized_context_becomes_a_preview ... ok
+test error_support::tests::truncate_counts_bytes_and_appends_the_ellipsis ... ok
+test error_support::tests::the_fingerprint_is_stable_across_ids_and_counts ... ok
+test subject::tests::an_unknown_alias_does_not_resolve ... ok
+test subject::tests::every_supported_alias_resolves ... ok
+test subject::tests::the_user_alias_is_the_identity_morph ... ok
+test resources::tests::an_unknown_status_keeps_its_raw_value ... ok
+test resources::tests::the_error_resource_prints_the_resolver_and_a_localized_status ... ok
+test resources::tests::a_missing_resolver_prints_null ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\audit.rs (target\debug\build\core-audit/b4ec75c77b4e52df\out\audit-b4ec75c77b4e52df.exe)
+
+running 14 tests
+test a_failed_login_keeps_the_email_and_no_causer ... ok
+test a_causer_that_was_deleted_prints_null ... ok
+test a_repeat_occurrence_reopens_a_resolved_group ... ok
+test an_unknown_activity_id_is_data_not_found ... ok
+test cleaning_keeps_recent_groups ... ok
+test the_alias_table_is_what_the_request_rule_accepts ... ok
+test the_crypto_recorder_drops_keys_outside_the_allow_list ... ok
+test the_auth_recorder_attributes_both_morphs ... ok
+test ignoring_a_group_clears_the_resolver ... ok
+test the_error_recorder_groups_repeats_by_fingerprint ... ok
+test the_domain_keeps_a_broadcast_disabled_by_default ... ok
+test the_subject_history_reads_only_that_users_rows ... ok
+test the_trail_filters_by_log_name_event_and_a_resolved_subject_alias ... ok
+test the_error_list_filters_by_status_level_and_a_search_term ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running unittests src\lib.rs 
+(target\debug\build\core-billing/c7b3bbb77a22c457\out\core_billing-c7b3bbb77a22c457.exe)
+
+running 16 tests
+test currency::exchange_rates::tests::a_self_pair_never_reaches_the_provider ... ok
+test currency::exchange_rates::tests::the_settlement_precision_is_the_row_rule ... ok
+test currency::exchange_rates::tests::the_freshness_floor_moves_backwards ... ok
+test currency::requests::tests::both_flags_are_read_and_absent_fields_stay_unset ... ok
+test service::catalog::tests::a_code_lowercases_and_a_blank_plan_kind_is_null ... ok
+test service::enums::tests::enum_round_trips ... ok
+test service::enums::tests::quarter_and_year_advance ... ok
+test service::fulfillment::tests::a_registered_handler_declares_its_own_targets_codes_and_period ... ok
+test service::enums::tests::months_clamp_to_the_last_day ... ok
+test service::fulfillment::tests::an_empty_registry_answers_nothing ... ok
+test service::quote::tests::a_zero_charge_quote_is_free ... ok
+test service::quote::tests::rounding_is_half_away_from_zero ... ok
+test service::requests::tests::a_price_row_normalizes_and_drops_an_empty_one ... ok
+test currency::requests::tests::a_non_boolean_answers_the_boolean_rule ... ok
+test service::requests::tests::a_bad_status_answers_in ... ok
+test service::requests::tests::a_store_body_names_every_required_field_once ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\currency.rs (target\debug\build\core-billing/a8a33e444faa7227\out\currency-a8a33e444faa7227.exe)
+
+running 5 tests
+test an_absent_flag_is_not_written_and_an_active_switch_sticks ... ok
+test marking_a_settlement_clears_every_other_row ... ok
+test the_list_is_code_ordered_and_the_resource_keeps_the_six_fields ... ok
+test row_actions_follow_the_actor_and_the_current_flags ... ok
+test the_settlement_rounding_reads_the_rows_precision ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests\service.rs (target\debug\build\core-billing/66c8bf75ba362f04\out\service-66c8bf75ba362f04.exe)
+
+running 9 tests
+test a_duplicate_code_is_the_domains_422 ... ok
+test a_checkout_of_a_paid_main_records_a_new_purchase_and_an_invoice ... ok
+test checkout_refuses_an_inactive_plan_and_an_unknown_currency ... ok
+test a_renewal_of_the_current_main_is_classified_and_an_unpriced_plan_is_refused ... ok
+test row_actions_follow_manage_service ... ok
+test creating_normalizes_the_code_and_stores_every_price ... ok
+test deleting_soft_deletes_and_a_read_is_then_the_binding_404 ... ok
+test the_settlement_currency_rows_round_trip_through_the_catalog_model ... ok
+test updating_replaces_prices_wholesale_and_keeps_unset_fields ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running unittests src\lib.rs 
+(target\debug\build\core-navigation/e2690418c4d1df64\out\core_navigation-e2690418c4d1df64.exe)
+
+running 7 tests
+test events::tests::the_event_rides_the_shared_private_channel ... ok
+test service::tests::a_locale_map_is_rewritten_to_the_backend_codes ... ok
+test service::tests::a_non_map_name_is_left_as_sent ... ok
+test service::tests::only_a_before_or_after_pair_repositions ... ok
+test resources::tests::the_list_row_prints_the_pivots_and_hides_an_uncounted_child_total ... ok
+test resources::tests::the_detail_row_appends_the_timestamp_triples ... ok
+test resources::tests::a_trashed_row_carries_its_ancestor_path ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\navigation.rs 
+(target\debug\build\core-navigation/090a8ce8776cea98\out\navigation-090a8ce8776cea98.exe)
+
+running 12 tests
+test a_trashed_row_carries_the_ancestor_breadcrumb ... ok
+test a_create_appends_and_a_before_pair_splices ... ok
+test a_restore_appends_the_returned_subtree ... ok
+test a_branch_delete_without_cascade_is_409 ... ok
+test a_tree_presents_only_the_leaves_a_viewer_may_see ... ok
+test an_update_clears_the_role_pivots_when_the_audience_stops_using_them ... ok
+test describe ... ok
+test the_admin_list_is_depth_first_and_carries_the_child_count ... ok
+test the_list_request_bounds_its_pagination ... ok
+test the_lookup_paginates_roots_and_hydrates_ids ... ok
+test the_requests_hold_the_hierarchy_and_the_audience_pair ... ok
+test the_row_actions_carry_the_named_confirmation ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running unittests src\lib.rs 
+(target\debug\build\core-notification/2451e5f490d8d8eb\out\core_notification-2451e5f490d8d8eb.exe)
+
+running 10 tests
+test kind::tests::an_unknown_value_is_not_a_type ... ok
+test events::tests::the_ping_rides_the_viewers_private_channel ... ok
+test events::tests::a_personal_type_carries_a_null_table ... ok
+test kind::tests::every_value_round_trips_through_parse ... ok
+test events::tests::the_payload_carries_the_type_table_and_count ... ok
+test kind::tests::only_list_change_types_name_a_table ... ok
+test kind::tests::the_audience_defaults_match_the_oracle ... ok
+test resources::tests::the_message_follows_the_callers_locale ... ok
+test resources::tests::an_unknown_type_is_an_empty_message_and_the_generic_bell ... ok
+test resources::tests::a_known_type_interpolates_its_template ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\notification.rs 
+(target\debug\build\core-notification/0f372633512a5926\out\notification-0f372633512a5926.exe)
+
+running 12 tests
+test a_viewer_sees_a_role_broadcast_and_a_personal_note_but_not_a_stranger ... ok
+test a_stored_setting_wins_over_the_enum_default ... ok
+test a_personal_type_targets_only_the_listed_users ... ok
+test a_row_outside_the_viewers_audience_is_not_visible ... ok
+test an_unknown_type_is_absent_from_the_audience_surface ... ok
+test an_emit_without_a_setting_reaches_the_types_default_roles ... ok
+test marking_everything_read_reports_only_the_rows_it_changed ... ok
+test polling_delivery_publishes_without_a_websocket_driver ... ok
+test every_type_renders_a_localized_label_before_a_setting_exists ... ok
+test the_audience_snapshot_is_flushed_when_a_setting_changes ... ok
+test reading_a_row_clears_it_from_the_unread_count_once ... ok
+test the_subject_user_joins_the_audience_when_the_type_says_so ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running unittests src\lib.rs 
+(target\debug\build\core-platform/e0e12229e5540f6d\out\core_platform-e0e12229e5540f6d.exe)
+
+running 193 tests
+test broadcasting::connection::tests::a_pusher_api_host_is_dropped_but_a_self_hosted_one_is_kept ... ok
+test broadcasting::connection::tests::a_discarding_connection_is_never_configured ... ok
+test broadcasting::connection::tests::a_reverb_connection_needs_all_three_credentials ... ok
+test broadcasting::connection::tests::an_endpoint_splits_into_scheme_host_and_port ... ok
+test broadcasting::connection::tests::php_key_order_is_kept ... ok
+test broadcasting::connection::tests::the_bell_answers_nothing_on_polling ... ok
+test broadcasting::connection::tests::the_bell_needs_realtime_mode_and_a_driver ... ok
+test broadcasting::connection::tests::the_client_options_carry_the_key_and_never_the_secret ... ok
+test broadcasting::events::tests::a_settings_event_is_scoped_to_its_group ... ok
+test broadcasting::events::tests::an_activation_event_carries_a_null_user_and_keeps_the_key ... ok
+test broadcasting::events::tests::the_visibility_event_names_its_channel_payload_and_name ... ok
+test domain::activations::tests_support::a_missing_row_is_not_found ... ok
+test domain::activations::tests_support::a_refused_transition_names_the_verb ... ok
+test domain::activations::tests_support::an_explicit_product_provisions_pending_and_only_approves_once ... ok
+test domain::activations::tests_support::an_implicit_product_is_created_active_once ... ok
+test domain::activations::tests_support::suspend_then_reactivate_round_trips_through_the_store ... ok
+test domain::gate_tests::a_guest_is_told_to_sign_in_on_a_private_domain ... ok
+test domain::gate_tests::a_guest_on_the_product_gate_is_unauthorized ... ok
+test domain::gate_tests::a_pending_row_is_inactive_and_a_suspended_row_too ... ok
+test domain::gate_tests::a_privileged_role_bypasses_the_private_gate ... ok
+test domain::gate_tests::an_explicit_product_without_a_row_is_not_provisioned ... ok
+test domain::gate_tests::an_implicit_product_opens_on_the_first_miss_and_creates_the_row ... ok
+test domain::gate_tests::a_signed_in_stranger_is_forbidden ... ok
+test domain::gate_tests::an_unknown_domain_is_named_before_anything_is_asked ... ok
+test domain::gate_tests::an_unknown_product_key_is_named ... ok
+test domain::names::tests::a_camel_boundary_starts_a_new_word ... ok
+test domain::names::tests::a_plain_studly_key_stays_one_word ... ok
+test domain::names::tests::the_role_and_permission_are_the_label_in_their_own_case ... ok
+test domain::names::tests::underscores_and_kebab_case_become_spaces ... ok
+test domain::registry::tests::a_name_normalizes_the_way_php_normalizes_it ... ok
+test domain::registry::tests::a_hub_entry_is_named ... ok
+test domain::registry::tests::a_key_without_a_kind_is_not_a_domain ... ok
+test domain::registry::tests::a_subproduct_names_its_parent_and_the_parent_lists_it ... ok
+test domain::registry::tests::core_is_never_locked_and_products_follow_their_flag ... ok
+test domain::registry::tests::platform_core_is_pinned_whatever_the_config_says ... ok
+test domain::registry::tests::the_product_list_is_registry_order_without_the_kernel ... ok
+test domain::registry::tests::the_slug_and_the_reserved_list_match_php ... ok
+test domain::visibility::tests::a_domain_without_a_row_is_public ... ok
+test domain::visibility::tests::a_non_product_key_cannot_have_a_visibility ... ok
+test domain::visibility::tests::a_privileged_role_or_the_beta_role_or_the_permission_passes_a_private_domain ... ok
+test domain::visibility::tests::the_stored_value_round_trips_through_php_spelling ... ok
+test encryption::audit::tests::source_labels_stack_and_unwind_in_one_call ... ok
+test domain::visibility::tests::a_public_domain_passes_a_guest_and_a_private_one_does_not ... ok
+test encryption::audit::tests::the_cache_key_names_the_row_and_never_collides_on_no_id ... ok
+test encryption::blind_index::tests::an_unconfigured_pepper_is_refused ... ok
+test encryption::blind_index::tests::another_pepper_indexes_differently ... ok
+test encryption::cache::tests::a_cache_hit_is_filed_under_this_ciphertext_and_drops_the_previous_one ... ok
+test encryption::blind_index::tests::the_index_is_case_and_space_insensitive_by_design ... ok
+test encryption::cache::tests::a_failed_resolve_is_not_cached_and_keeps_its_own_error ... ok
+test encryption::cache::tests::forget_by_context_leaves_nothing_behind ... ok
+test encryption::cache::tests::an_expired_entry_is_a_miss ... ok
+test encryption::cache::tests::the_fingerprint_follows_the_ciphertext ... ok
+test encryption::envelope::tests::an_empty_column_is_not_an_envelope ... ok
+test encryption::envelope::tests::every_php_rejection_answers_its_own_message ... ok
+test encryption::envelope::tests::a_strict_decoder_refuses_what_php_refuses ... ok
+test encryption::envelope::tests::the_stored_shape_round_trips_through_php_keys ... ok
+test encryption::gcm::tests::a_flipped_byte_anywhere_is_refused ... ok
+test encryption::gcm::tests::aad_is_bound_to_the_seal ... ok
+test encryption::kms::tests::a_foreign_format_is_a_configuration_failure ... ok
+test encryption::gcm::tests::the_tag_is_detached_and_verifies ... ok
+test encryption::logger::tests::only_invoice_payload_columns_log ... ok
+test encryption::sensitive_cache::tests::only_a_configured_prefix_is_sensitive ... ok
+test encryption::kms::tests::another_install_cannot_open_a_wrapped_dek ... ok
+test encryption::kms::tests::a_local_dek_round_trips_under_its_own_key ... ok
+test identity::auth::cookie::tests::a_token_lives_for_whole_minutes_rounded_up ... ok
+test encryption::sensitive_cache::tests::the_context_names_the_cache_resource ... ok
+test identity::auth::cookie::tests::forgetting_the_auth_cookie_expires_it ... ok
+test identity::auth::cookie::tests::the_auth_cookie_is_host_only_secure_and_http_only ... ok
+test identity::auth::events::tests::the_state_payloads_drop_their_null_field ... ok
+test identity::auth::cookie::tests::the_csrf_cookie_is_readable_by_javascript ... ok
+test identity::auth::hcaptcha::tests::an_unsuccessful_body_is_a_failed_captcha ... ok
+test identity::auth::hcaptcha::tests::an_enabled_captcha_posts_the_form_and_reads_success ... ok
+test identity::auth::hcaptcha::tests::a_disabled_captcha_accepts_an_empty_response_without_calling_out ... ok
+test identity::auth::jwt::tests::a_forged_signature_is_invalid ... ok
+test identity::auth::jwt::tests::a_token_carries_the_claims_php_writes ... ok
+test identity::auth::jwt::tests::a_rotation_keeps_iat_and_takes_a_new_jti ... ok
+test identity::auth::jwt::tests::a_token_signed_with_another_secret_is_invalid ... ok
+test identity::auth::jwt::tests::a_token_of_another_user_type_fails_the_lock ... ok
+test identity::auth::jwt::tests::a_refresh_override_wins_over_the_claim ... ok
+test identity::auth::jwt::tests::an_expired_token_is_expired_not_invalid ... ok
+test identity::auth::jwt::tests::an_expired_token_rotates_inside_the_refresh_window_only ... ok
+test identity::auth::jwt::tests::the_header_is_the_unpadded_base64url_json_lcobucci_writes ... ok
+test identity::auth::jwt::tests::remember_me_stretches_the_expiry_and_sets_rm ... ok
+test identity::auth::jwt::tests::the_model_prv_is_the_sha1_php_puts_in_every_token ... ok
+test identity::auth::oauth_return_url::tests::a_spa_path_is_joined_to_the_spa_origin ... ok
+test identity::auth::oauth_return_url::tests::sanitize_keeps_only_an_allowed_origin ... ok
+test identity::auth::oauth_return_url::tests::the_discord_status_replaces_an_earlier_one ... ok
+test identity::auth::throttle::tests::the_identity_key_is_sha1_of_scope_and_ip ... ok
+test identity::auth::throttle::tests::the_keys_carry_no_plaintext_identity ... ok
+test identity::auth::throttle::tests::the_rules_default_to_php_s_own ... ok
+test identity::auth::two_factor::tests::a_code_verifies_inside_the_window_and_not_outside_it ... ok
+test identity::auth::two_factor::tests::a_generated_secret_is_sixteen_base32_characters ... ok
+test identity::auth::two_factor::tests::the_otpauth_url_encodes_the_issuer_and_account_like_rawurlencode ... ok
+test identity::auth::two_factor::tests::the_rfc_6238_vectors_land_on_their_counters ... ok
+test identity::auth::jwt::tests::alphanumeric_jtis_are_the_charset_php_searches ... ok
+test identity::auth::two_factor::tests::the_setup_payload_carries_the_three_keys_the_spa_reads ... ok
+test identity::kinds::tests::the_stored_spelling_round_trips ... ok
+test identity::auth::two_factor::tests::the_svg_is_the_data_url_chillerlan_writes ... ok
+test identity::lookup::tests::a_lookup_page_spells_the_select2_shape ... ok
+test identity::lookup::tests::a_page_past_the_last_entry_reports_no_more ... ok
+test identity::lookup::tests::the_lookup_input_reads_php_defaults ... ok
+test identity::models::tests::a_token_expires_only_when_it_has_an_expiry ... ok
+test identity::models::tests::each_field_opens_with_its_own_context ... ok
+test identity::models::tests::the_provider_spelling_round_trips ... ok
+test identity::auth::oauth_return_url::tests::a_missing_spa_origin_is_a_service_failure ... ok
+test identity::auth::oauth_return_url::tests::a_path_that_leaves_the_apps_tree_is_refused ... ok
+test identity::requests::tests::a_list_request_accepts_query_mode_and_its_bounds ... ok
+test identity::requests::tests::a_lookup_accepts_uuids_and_reports_the_rest ... ok
+test identity::requests::tests::a_uuid_is_thirty_six_hyphenated_hex_digits ... ok
+test identity::requests::tests::a_plain_list_does_not_ask_for_paging ... ok
+test identity::requests::tests::an_update_field_is_only_checked_when_it_is_sent ... ok
+test identity::requests::tests::an_empty_update_password_is_no_password ... ok
+test identity::requests::tests::a_valid_store_payload_passes ... ok
+test identity::requests::tests::an_update_password_needs_its_confirmation ... ok
+test identity::requests::tests::every_store_rule_speaks_php ... ok
+test identity::requests::tests::the_first_failing_rule_is_the_only_one_reported_for_a_field ... ok
+test identity::requests::tests::the_indonesian_summary_is_indonesian ... ok
+test identity::requests::tests::the_assignable_names_are_the_ladder_sorted ... ok
+test identity::requests::tests::the_summary_counts_the_remaining_messages ... ok
+test identity::resources::tests::a_translated_row_speaks_indonesian ... ok
+test identity::resources::tests::a_row_offers_edit_always_and_delete_only_for_another_row ... ok
+test identity::role::tests::a_permission_is_the_ability_string ... ok
+test identity::role::tests::assignable_roles_are_core_roles_below_the_actor ... ok
+test identity::role::tests::editing_needs_every_target_role_below_the_actor ... ok
+test identity::role::tests::peering_is_visible_but_a_higher_authority_is_not ... ok
+test identity::role::tests::the_lowest_core_level_is_the_actor_authority ... ok
+test localization::tests::an_unknown_placeholder_stays_verbatim ... ok
+test localization::tests::braces_hold_a_value_with_spaces ... ok
+test identity::resources::tests::the_id_translation_reads_the_month_names ... ok
+test identity::resources::tests::the_resource_keeps_php_key_order_and_triples_every_instant ... ok
+test localization::tests::negotiate_reads_one_explicit_code ... ok
+test localization::tests::placeholders_fill_by_name ... ok
+test localization::tests::a_nested_group_stays_addressable_by_its_dotted_key ... ok
+test localization::tests::reads_escaped_quotes ... ok
+test localization::tests::get_falls_back_to_the_default_locale_then_the_key ... ok
+test localization::tests::refuses_concatenated_values ... ok
+test localization::tests::resolves_in_the_php_priority_order ... ok
+test localization::tests::one_line_answers_every_count_as_php_does ... ok
+test localization::tests::plurals_follow_the_locale ... ok
+test product::tests::a_transition_is_refused_when_the_state_does_not_allow_it ... ok
+test product::tests::an_unknown_key_is_php_named ... ok
+test product::tests::menu_routes_hide_a_domain_and_reverse_map_to_it ... ok
+test product::tests::the_catalog_answers_the_questions_the_gates_ask ... ok
+test product::tests::the_error_sentence_reads_like_a_log_line ... ok
+test product::tests::the_gate_names_the_refusal_the_middleware_renders ... ok
+test localization::tests::reads_the_shipped_tree ... ok
+test product::tests::the_state_predicates_are_php_s ... ok
+test product::tests::the_type_and_state_spellings_round_trip ... ok
+test settings::catalog::tests::defaults_match_the_oracles_config_literals ... ok
+test settings::catalog::tests::the_config_index_names_the_first_key_for_a_path ... ok
+test settings::catalog::tests::the_kernel_owns_the_same_thirty_eight_keys_as_php ... ok
+test settings::catalog::tests::every_definition_has_a_config_default ... ok
+test settings::form::tests::a_form_reads_the_last_value_for_a_repeated_field ... ok
+test settings::form::tests::a_dotted_key_aliases_to_its_field ... ok
+test settings::form::tests::a_numeric_string_passes_an_integer_setting ... ok
+test settings::form::tests::a_string_over_255_characters_is_rejected ... ok
+test settings::form::tests::an_array_setting_splits_a_comma_string ... ok
+test settings::form::tests::an_underscored_form_field_is_the_dotted_key ... ok
+test settings::form::tests::the_rule_list_names_the_type ... ok
+test settings::kind::tests::bool_follows_filter_var_then_truthiness ... ok
+test settings::form::tests::validation_names_the_dotted_key_in_words ... ok
+test settings::kind::tests::numbers_parse_from_strings_and_fall_to_zero ... ok
+test settings::kind::tests::the_column_name_round_trips ... ok
+test settings::kind::tests::strings_and_arrays_keep_php_shape ... ok
+test support::base32::tests::the_rfc_4648_vectors_round_trip ... ok
+test support::envelope::tests::an_error_keeps_its_payload ... ok
+test support::envelope::tests::an_error_without_a_code_answers_200_as_php_does ... ok
+test support::envelope::tests::success_keeps_key_order ... ok
+test support::envelope::tests::success_omits_missing_data ... ok
+test support::hash::tests::sha1_is_the_digest_php_writes ... ok
+test support::pagination::tests::an_empty_catalog_has_one_page ... ok
+test support::pagination::tests::a_page_past_the_end_holds_no_more ... ok
+test support::pagination::tests::booleans_and_nulls_never_match ... ok
+test support::pagination::tests::defaults_to_the_first_ten_rows ... ok
+test support::pagination::tests::per_page_is_clamped_and_search_is_flat ... ok
+test support::pagination::tests::the_last_page_has_no_more ... ok
+test support::presentation::bytes::tests::missing_values_have_no_companion ... ok
+test support::presentation::bytes::tests::picks_the_largest_unit_as_php_does ... ok
+test support::presentation::date::tests::a_missing_instant_packs_three_nulls ... ok
+test support::presentation::date::tests::months_follow_the_locale ... ok
+test support::presentation::date::tests::the_iso_string_carries_the_utc_offset ... ok
+test support::presentation::date::tests::the_indonesian_august_abbreviation_is_carbons ... ok
+test support::presentation::date::tests::the_relative_units_cascade_as_carbon_does ... ok
+test support::presentation::fx::tests::labels_self_pairs_once ... ok
+test localization::tests::the_flat_pack_answers_what_no_group_file_does ... ok
+test support::presentation::fx::tests::trims_trailing_zeros_but_keeps_the_grouping ... ok
+test support::presentation::money::tests::a_missing_amount_or_an_empty_string_has_no_companion ... ok
+test support::presentation::money::tests::a_missing_currency_leaves_the_number_alone ... ok
+test support::presentation::money::tests::groups_by_locale_and_prefixes_the_code ... ok
+test support::row_action::tests::a_mutation_carries_its_confirm_and_uppercased_method ... ok
+test support::row_action::tests::a_nav_omits_empty_params_and_query ... ok
+test support::row_action::tests::attaching_keeps_rows_without_a_model_empty ... ok
+test localization::tests::the_flat_pack_plural_matches_php ... ok
+
+test result: ok. 193 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests\auth.rs (target\debug\build\core-platform/386f85137f851138\out\auth-386f85137f851138.exe)
+
+running 11 tests
+test a_discord_authorize_url_quotes_each_parameter_like_http_build_query ... ok
+test a_php_issued_token_carries_the_claims_the_guard_reads ... ok
+test a_remember_override_wins_over_the_claim_on_rotation ... ok
+test a_forged_token_and_a_locked_prv_are_both_invalid ... ok
+test a_rotation_keeps_the_original_issue_instant_and_takes_a_new_jti ... ok
+test a_token_expired_past_the_refresh_window_is_the_only_refusal ... ok
+test an_expired_token_is_expired_not_invalid ... ok
+test the_totp_vectors_and_otpauth_url_are_google_authenticator_shaped ... ok
+test an_unconfigured_discord_client_is_a_503_not_a_broken_url ... ok
+test only_an_apps_path_on_an_allowed_origin_is_a_return_target ... ok
+test a_sealed_oauth_state_carries_the_user_intent_and_return_path ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\broadcasting.rs 
+(target\debug\build\core-platform/f8561cb7f110b9d0\out\broadcasting-f8561cb7f110b9d0.exe)
+
+running 10 tests
+test a_registered_package_pattern_lands_on_the_hosts_table ... ok
+test a_registry_deduplicates_a_registrar_by_its_type ... ok
+test an_empty_registry_leaves_a_host_with_no_packaged_broadcaster_unchanged ... ok
+test an_activation_transition_names_the_user_it_changed ... ok
+test a_settings_write_publishes_on_the_groups_own_channel ... ok
+test a_configured_driver_publishes_the_visibility_event_immediately ... ok
+test the_auth_endpoint_keeps_one_spelling ... ok
+test an_unconfigured_driver_publishes_nothing_and_still_answers_ok ... ok
+test the_socket_options_are_available_without_the_bell_watching ... ok
+test the_bell_gets_echo_options_only_in_realtime_mode ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests\encryption.rs 
+(target\debug\build\core-platform/f52d8e5bf89531e6\out\encryption-f52d8e5bf89531e6.exe)
+
+running 11 tests
+test a_legacy_value_opens_and_migrates ... ok
+test a_missing_key_and_a_bad_version_are_named_as_php_names_them ... ok
+test a_tampered_envelope_is_refused_not_answered_as_plaintext ... ok
+test a_value_seals_and_opens_through_the_envelope ... ok
+test always_records_every_decrypt_and_an_excluded_type_records_none ... ok
+test every_seal_uses_a_fresh_dek_and_iv ... ok
+test minting_a_dek_answers_of_the_right_length ... ok
+test an_unchanged_plaintext_keeps_its_stored_ciphertext ... ok
+test the_ttl_prefers_the_resource_types_own_cap ... ok
+test the_cache_serves_the_second_read_and_the_trail_follows_the_frequency_rule ... ok
+test the_wrong_dek_is_refused ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\identity.rs (target\debug\build\core-platform/c558bf773860aa16\out\identity-c558bf773860aa16.exe)
+
+running 15 tests
+test a_create_assigns_the_role_and_pings_every_collaborator ... ok
+test a_delete_soft_deletes_and_names_the_row_that_left ... ok
+test a_create_above_the_actor_is_the_403_the_request_would_have_sent ... ok
+test a_reader_without_the_permission_is_refused_by_the_permission_first ... ok
+test an_actor_always_sees_itself_and_peers_but_never_a_higher_authority ... ok
+test a_user_lookup_spells_the_select2_shape_over_the_same_ladder ... ok
+test a_roleless_actor_assigns_nothing_in_sql_either ... ok
+test a_role_lookup_pages_by_level_and_rehydrates_by_id ... ok
+test an_update_without_a_role_leaves_the_pivot_alone ... ok
+test assignable_roles_is_open_to_a_creator_or_editor_only ... ok
+test an_update_that_changes_the_role_logs_the_previous_one ... ok
+test the_edit_and_delete_gate_needs_every_target_role_below_the_actor ... ok
+test the_list_and_page_both_follow_the_actors_ladder ... ok
+test the_ladder_reads_the_real_tables ... ok
+test the_service_without_hooks_is_the_host_that_binds_none ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests\settings.rs (target\debug\build\core-platform/20af4493fa0c5f05\out\settings-20af4493fa0c5f05.exe)
+
+running 10 tests
+test a_missing_table_reads_as_an_empty_snapshot ... ok
+test a_form_field_with_underscores_aliases_back_to_the_dotted_key ... ok
+test a_write_updates_the_row_and_the_snapshot ... ok
+test a_presented_row_keeps_php_field_order ... ok
+test the_config_path_resolves_through_the_registry ... ok
+test the_catalog_exposes_two_groups_and_forty_keys ... ok
+test the_snapshot_reads_the_row_then_the_config_literal ... ok
+test the_seeder_fills_unset_keys_and_keeps_operator_edits ... ok
+test an_empty_payload_is_a_validation_failure ... ok
+test an_unknown_key_is_a_validation_failure_naming_the_key ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running unittests src\lib.rs 
+(target\debug\build\cored-backend-in-rust/94ff224c87d345d1\out\app-94ff224c87d345d1.exe)
+
+running 2 tests
+test http::errors::tests::only_api_paths_are_enveloped ... ok
+test http::errors::tests::messages_come_from_the_english_tree ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src\main.rs 
+(target\debug\build\cored-backend-in-rust/3256013b6bfabbef\out\cored_backend_in_rust-3256013b6bfabbef.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\api.rs (target\debug\build\cored-backend-in-rust/84173f3fd3c37f15\out\api-84173f3fd3c37f15.exe)
+
+running 10 tests
+test the_domain_registry_binds_the_kernel_taxonomy ... ok
+test the_broadcasting_auth_route_takes_the_authenticated_guard ... ok
+test the_encryption_service_is_bound_and_round_trips_through_it ... ok
+test the_product_activation_routes_take_the_authenticated_guard ... ok
+test the_root_route_reports_the_application ... ok
+test the_settings_routes_answer_a_guest_the_guards_401 ... ok
+test the_versioned_api_is_reachable_at_api_v1 ... ok
+test the_api_rejects_a_request_without_the_spa_marker ... ok
+test the_domain_access_routes_take_the_authenticated_guard ... ok
+test unknown_api_paths_owe_php_the_not_found_envelope ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.88s
+
+     Running tests\audit.rs (target\debug\build\cored-backend-in-rust/1bfcd1180016c744\out\audit-1bfcd1180016c744.exe)
+
+running 1 test
+test the_audit_readers_match_php_route_binding_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\seeders.rs 
+(target\debug\build\cored-backend-in-rust/c24bfedb4b464621\out\seeders-c24bfedb4b464621.exe)
+
+running 4 tests
+test the_menu_seed_rebuilds_both_layouts_with_localized_names ... ok
+test the_settings_seed_writes_every_catalog_key ... ok
+test the_seed_writes_the_core_rbac_ladder_and_its_grants ... ok
+test re_running_each_catalog_seeder_neither_duplicates_rows_nor_reverts_an_edit ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running unittests src\main.rs (target\debug\build\parity/ed37e091098fee73\out\parity-ed37e091098fee73.exe)
+
+running 27 tests
+test lockfile::tests::a_note_after_the_uri_stays_out_of_the_key ... ok
+test lockfile::tests::every_route_is_accounted_for_or_reported ... ok
+test lockfile::tests::a_vanished_route_is_stale_not_silent ... ok
+test schema::tests::a_missing_table_is_reported_with_its_side ... ok
+test schema::tests::alias_spellings_pass ... ok
+test schema::tests::an_update_rule_difference_is_reported ... ok
+test schema::tests::identical_schemas_pass ... ok
+test schema::tests::ignored_column_facts_do_not_fail_but_other_tables_still_do ... ok
+test schema::tests::ignored_tables_do_not_fail ... ok
+test schema::tests::type_nullability_and_default_differences_are_reported ... ok
+test seed_tests::a_missing_row_is_reported_on_the_rust_side_only ... ok
+test schema::tests::indexes_compare_by_shape_not_name ... ok
+test runner::tests::loads_the_baseline_cases ... ok
+test seed_tests::an_extra_row_is_reported_on_the_rust_side_only ... ok
+test seed_tests::a_table_missing_from_one_side_is_a_failure ... ok
+test seed_tests::canonical_rows_are_sorted_by_content ... ok
+test seed_tests::identical_tables_pass_regardless_of_object_key_order ... ok
+test seed_tests::identical_tables_pass_regardless_of_row_order ... ok
+test yaml::tests::booleans_numbers_and_nulls ... ok
+test yaml::tests::comments_and_blank_lines_are_ignored ... ok
+test yaml::tests::parses_nested_maps_lists_and_scalars ... ok
+test yaml::tests::nested_sequence_inside_sequence_item ... ok
+test tests::normalizes_every_observation ... ok
+test yaml::tests::parses_sequence_after_key_at_same_indent ... ok
+test yaml::tests::parses_sequence_of_maps ... ok
+test yaml::tests::parses_the_baseline_case_file ... ok
+test tests::matches_the_php_implementation_byte_for_byte ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+     Running unittests src\main.rs (target\debug\build\schema/1c61ff1052385712\out\schema-1c61ff1052385712.exe)
+
+running 1 test
+test tests::a_composite_key_reads_back_in_declaration_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\seed/66bcc0ab05d78410\out\seed-66bcc0ab05d78410.exe)
+
+running 2 tests
+test tests::frozen_millis_matches_the_unix_epoch_arithmetic ... ok
+test tests::uuid_v7_matches_the_php_formula ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_ai
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_audit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_billing
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_navigation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_notification
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests core_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

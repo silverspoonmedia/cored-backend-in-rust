@@ -1,0 +1,33 @@
+﻿cargo : warning: unused import: `serde_json::Value`
+At line:1 char:75
++ ... kend-in-rust'; cargo test -p core-billing --test service 2>&1 | Out-F ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: unused...de_json::Value`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ --> crates\core-billing\src\service\model.rs:9:5
+  |
+9 | use serde_json::Value;
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `core-billing` (lib) generated 1 warning (run `cargo fix --lib -p core-billing` to apply 1 suggestion)
+   Compiling core-billing v0.1.0 
+(C:\Users\Administrator\Documents\project\rust\cored-backend-in-rust\crates\core-billing)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.14s
+     Running tests\service.rs (target\debug\build\core-billing/ff3cb5cf815f07b8\out\service-ff3cb5cf815f07b8.exe)
+
+running 9 tests
+test a_duplicate_code_is_the_domains_422 ... ok
+test checkout_refuses_an_inactive_plan_and_an_unknown_currency ... ok
+test deleting_soft_deletes_and_a_read_is_then_the_binding_404 ... ok
+test a_checkout_of_a_paid_main_records_a_new_purchase_and_an_invoice ... ok
+test a_renewal_of_the_current_main_is_classified_and_an_unpriced_plan_is_refused ... ok
+test creating_normalizes_the_code_and_stores_every_price ... ok
+test row_actions_follow_manage_service ... ok
+test the_settlement_currency_rows_round_trip_through_the_catalog_model ... ok
+test updating_replaces_prices_wholesale_and_keeps_unset_fields ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+

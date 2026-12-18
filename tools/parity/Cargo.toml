@@ -1,0 +1,17 @@
+[package]
+name = "parity"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+description = "Differential parity harness: runs identical scenarios against the PHP oracle and the Rust backend, compares normalized observations."
+
+[[bin]]
+name = "parity"
+path = "src/main.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = "0.9"

@@ -1,0 +1,101 @@
+name: audit
+surface: api
+description: >
+  F4's surface: the append-only activity trail and the grouped error log. Both sit behind
+  `auth:api` plus `view activity log` / `view error log`, on top of the SPA marker. PHP
+  matches `{activity}` with `whereNumber` and `{errorLog}`/`{user}` with `whereUuid` before
+  the guard, so a path whose segment does not match is the router's `404 Resource not found.`
+  with no credential at all; a matching id that is not a row binds and answers its own `404`
+  after the guard. Query mode (`page`, `per_page`, or a filled `search`) switches both lists
+  from a flat array to `{items, pagination}`.
+steps:
+  - method: GET
+    route: api/v1/activity-logs
+    path: /api/v1/activity-logs
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/activity-logs
+    path: /api/v1/activity-logs
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  # `whereNumber`: a non-numeric `{activity}` never matches the pattern.
+  - method: GET
+    route: api/v1/activity-logs/{activity}
+    path: /api/v1/activity-logs/abc
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  # A numeric id matches the pattern and asks the guard, which answers the missing credential.
+  - method: GET
+    route: api/v1/activity-logs/{activity}
+    path: /api/v1/activity-logs/1
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/users/{user}/activity-logs
+    path: /api/v1/users/019b76da-3b39-77b1-aaa2-40e51ab1f388/activity-logs
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  # `whereUuid`: the user segment must be a uuid before the route matches.
+  - method: GET
+    route: api/v1/users/{user}/activity-logs
+    path: /api/v1/users/abc/activity-logs
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  - method: GET
+    route: api/v1/users/{user}/activity-logs
+    path: /api/v1/users/019b76da-3b39-77b1-aaa2-40e51ab1f388/activity-logs
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: GET
+    route: api/v1/error-logs
+    path: /api/v1/error-logs
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/error-logs
+    path: /api/v1/error-logs?status=archived
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/error-logs/{errorLog}
+    path: /api/v1/error-logs/abc
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: GET
+    route: api/v1/error-logs/{errorLog}
+    path: /api/v1/error-logs/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/error-logs/{errorLog}/status
+    path: /api/v1/error-logs/abc/status
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      status: resolved
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/error-logs/{errorLog}/status
+    path: /api/v1/error-logs/019b76da-3b39-77b1-aaa2-40e51ab1f388/status
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      status: resolved
+    expect_status: 404

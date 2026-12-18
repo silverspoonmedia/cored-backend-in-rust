@@ -1,0 +1,2 @@
+invoice_number,status,created_at,paid_at,currency,subtotal,payment_channel_fee,customer_gross_total,payment_channel_code,payment_gateway,route_role,settlement_days,fee_label,external_transaction_id,invoiceable_type
+INV-20260102-HIJKLM,paid,"2026-01-02 08:00:00","2026-01-05 09:05:00",IDR,149000,4000,153000,va_bca,midtrans,fallback,2,"Rp 4.000",MID-77,subscription

@@ -1,0 +1,86 @@
+{
+  "observations": [
+    {
+      "name": "envelope-success-with-ids",
+      "payload": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Date": "Thu, 10 Dec 2026 01:00:00 GMT",
+          "X-Hub-Stale": "1"
+        },
+        "body": {
+          "status": "success",
+          "message": null,
+          "data": {
+            "id": "019c04b5-1c2a-7d8f-9a11-0123456789ab",
+            "amount": 250000.0,
+            "created_at": "2026-12-10T01:48:19.123456Z",
+            "next": "http://localhost:8000/api/v1/x"
+          }
+        }
+      }
+    },
+    {
+      "name": "list-with-repeated-ids-and-numbers",
+      "payload": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "status": "success",
+          "message": "OK",
+          "data": {
+            "items": [
+              { "id": "aa", "v": 1, "meta": { "per_page": 10, "total": 1.0 } },
+              { "id": "aa", "v": 1.0, "user_id": "bb" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "error-envelope",
+      "payload": {
+        "status": 422,
+        "headers": {
+          "Content-Type": "application/json",
+          "Retry-After": "3",
+          "Set-Cookie": "x=y"
+        },
+        "body": {
+          "status": "error",
+          "message": "The given data was invalid.",
+          "data": { "email": ["The email field is required."] }
+        }
+      }
+    },
+    {
+      "name": "timestamps-and-negative-zero",
+      "payload": {
+        "status": 200,
+        "headers": {},
+        "body": {
+          "created_at": "2026-12-10 01:48:19",
+          "updated_at": "2026-12-10T01:48:19+07:00",
+          "drift": -0.0,
+          "ratio": "0.750",
+          "count": "12"
+        }
+      }
+    },
+    {
+      "name": "state-and-side-effects",
+      "payload": {
+        "status": 201,
+        "headers": { "Content-Type": "application/json" },
+        "body": { "status": "success", "data": { "id": "m-1" } },
+        "state": {
+          "nav_menus": [
+            { "id": "m-1", "parent_id": null, "position": 1, "created_at": "2026-12-10T01:48:19.999123Z" }
+          ]
+        },
+        "side_effects": [{ "type": "event", "name": "MenuTreeChanged", "payload": { "menu_id": "m-1" } }]
+      }
+    }
+  ]
+}

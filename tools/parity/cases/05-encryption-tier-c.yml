@@ -1,0 +1,33 @@
+name: encryption-tier-c-settings-guard
+surface: api
+description: >
+  Tier C's columns (`invoices.gateway_*_payload`, settings tier C) are read through
+  `EnvelopeEncryptionService` and audited by `DecryptionAuditRecorder`; both live behind
+  `auth:api` + `view settings` / `manage settings`, so the oracle's answer for a guest is the
+  guard, and the port must answer it byte-for-byte. The seal itself is pinned beside this
+  case by `crates/core-platform/tests/encryption.rs` (round trip, wrong key, tampered tag,
+  legacy column, `cache_miss` vs `always`, excluded types) and by
+  `app/tests/api.rs::the_encryption_service_is_bound_and_round_trips_through_it` for the
+  container binding the settings reader will take.
+steps:
+  - method: GET
+    route: api/v1/admin/settings/groups
+    path: /api/v1/admin/settings/groups
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/admin/settings/{group}
+    path: /api/v1/admin/settings/platform
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: PUT
+    route: api/v1/admin/settings/{group}
+    path: /api/v1/admin/settings/platform
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      platform_jwt_ttl: 600
+    expect_status: 401

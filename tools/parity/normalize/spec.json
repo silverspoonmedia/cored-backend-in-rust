@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "indent": 4,
+  "description": "The single source of truth for differential normalization. Both normalize/php.php and the Rust normalizer (tools/parity/src/normalize.rs) must produce byte-identical output for the same input. Every rule here needs a written justification; do not add rules to hide a Rust divergence.",
+  "rules": {
+    "sort_object_keys": {
+      "enabled": true,
+      "why": "JSON object key order is not part of the wire contract; PHP's associative arrays and Rust's serde_json maps order differently."
+    },
+    "drop_null_and_empty": {
+      "enabled": false,
+      "why": "A null key and an absent key can mean different things to the SPA; keep them distinct so Rust must reproduce the exact omission behaviour."
+    },
+    "coerce_number_forms": {
+      "enabled": true,
+      "why": "PHP emits 1 and 1.0 interchangeably for decoded JSON floats; MySQL DECIMAL decode differs per driver. Both sides compare as decimal strings with trailing zeros trimmed."
+    },
+    "truncate_timestamps": {
+      "enabled": true,
+      "precision": "seconds",
+      "why": "Sub-second drift between two sequential runs is not observable by a client; seconds are."
+    },
+    "tokenize_ids": {
+      "enabled": true,
+      "why": "UUID v7 values differ per run because they embed time. Field names are compared; values are replaced with stable tokens by first-appearance order."
+    },
+    "tokenize_secrets": {
+      "fields": ["token", "access_token", "refresh_token", "api_key", "secret", "password", "two_factor_secret", "qr_code_svg", "otpauth_url"],
+      "why": "Secrets are random per run; their presence and shape are the contract, not their value."
+    },
+    "drop_absolute_hosts": {
+      "enabled": true,
+      "why": "PHP and Rust run on different ports; absolute URLs are compared as path + query."
+    },
+    "header_allowlist": [
+      "content-type",
+      "x-hub-stale",
+      "x-hub-unconfigured",
+      "www-authenticate",
+      "access-control-allow-origin",
+      "access-control-allow-credentials",
+      "retry-after"
+    ]
+  },
+  "id_fields": [
+    "id",
+    "uuid",
+    "user_id",
+    "role_id",
+    "permission_id",
+    "menu_id",
+    "parent_id",
+    "product_activation_id",
+    "notification_id",
+    "invoice_id",
+    "service_id",
+    "service_purchase_id",
+    "payment_gateway_id",
+    "payment_channel_route_id",
+    "payment_channel_route_snapshot_id",
+    "subscription_id",
+    "connection_id",
+    "provider_id",
+    "model_card_id",
+    "activity_id",
+    "error_log_id",
+    "external_id",
+    "jti"
+  ]
+}

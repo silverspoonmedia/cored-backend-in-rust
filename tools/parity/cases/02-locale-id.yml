@@ -1,0 +1,25 @@
+name: locale-id-envelope
+surface: api
+description: >
+  `X-SPA-Locale: id` must reach the error envelope. PHP resolves the locale in
+  `SetLocale` before the exception renders, so the 401 and the 404 carry the
+  Indonesian sentence; a port that only translates happy paths fails here.
+steps:
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    headers:
+      X-SPA-Locale: id
+    expect_status: 401
+  - method: GET
+    path: /api/v1/route-that-does-not-exist
+    headers:
+      X-SPA-Locale: id
+    expect_status: 404
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    headers:
+      X-SPA-Locale: id
+    without: [X-SPA-Origin]
+    expect_status: 403

@@ -1,0 +1,13 @@
+name: spa-marker-required
+surface: api
+description: >
+  A request without the SPA marker never reaches a controller. The perimeter
+  answers 403 with the `This API is only reachable through the application.`
+  message, so `without` drops the marker the runner would otherwise stamp on
+  every request.
+steps:
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    without: [X-SPA-Origin]
+    expect_status: 403

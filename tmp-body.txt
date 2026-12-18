@@ -1,0 +1,1 @@
+{"status":"success","message":"Settings loaded.","data":{"group":"identity","settings":{"identity.discord.connections_snapshot_max_age_minutes":{"value":61,"source":"database","type":"int"}}}}

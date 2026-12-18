@@ -1,0 +1,222 @@
+name: service
+surface: api
+description: >
+  F5b's surface: the service catalog, its option lists, the checkout entry, and the addon
+  quantity edit. Every route sits behind `auth:api` plus a permission (`view service`,
+  `manage service`, `purchase service`/`initiate payment`). `{service}` binds before the
+  guard, so an unknown id is the binding's `404`; a purchase id only binds inside the
+  controller, after the guard, so an unauthenticated `{purchase}` route is the guard's `401`
+  first and the binding's `404` only for a verified caller. `GET /services` switches from a
+  flat array to `{items, pagination}` when the query carries `page`, `per_page`, or a filled
+  `search`.
+steps:
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services?page=1
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services
+    without: [X-SPA-Origin]
+    expect_status: 403
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 200
+  - method: GET
+    route: api/v1/services
+    path: /api/v1/services?page=1
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/services/options
+    path: /api/v1/services/options
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/services/options
+    path: /api/v1/services/options
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 200
+  - method: GET
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  - method: GET
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: GET
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 404
+  - method: POST
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      code: parity_probe
+      name: Parity Probe
+      billing_interval: monthly
+      status: active
+    expect_status: 401
+  - method: POST
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      code: parity_probe
+      name: Parity Probe
+      billing_interval: monthly
+      status: active
+    expect_status: 401
+  - method: POST
+    route: api/v1/services
+    path: /api/v1/services
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    json:
+      code: parity_probe
+      name: Parity Probe
+      billing_interval: monthly
+      status: active
+    expect_status: 403
+  - method: PUT
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      name: Renamed
+    expect_status: 404
+  - method: PUT
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      name: Renamed
+    expect_status: 404
+  - method: DELETE
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: DELETE
+    route: api/v1/services/{service}
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 404
+  - method: POST
+    route: api/v1/services/{service}/checkout
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      currency: IDR
+      quantity: 1
+    expect_status: 404
+  - method: POST
+    route: api/v1/services/{service}/checkout
+    path: /api/v1/services/019b76da-3b39-77b1-aaa2-40e51ab1f388/checkout
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    json:
+      currency: IDR
+      quantity: 1
+    expect_status: 404
+  - method: GET
+    route: api/v1/service-purchases/{purchase}
+    path: /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/service-purchases/{purchase}
+    path: /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/service-purchases/{purchase}
+    path: /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 404
+  - method: GET
+    route: api/v1/service-purchases/{purchase}
+    path: /api/v1/service-purchases/abc
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/service-purchases/{purchase}/quantity
+    path: /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      quantity: 2
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/service-purchases/{purchase}/quantity
+    path: /api/v1/service-purchases/abc/quantity
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      quantity: 2
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/service-purchases/{purchase}/quantity
+    path: /api/v1/service-purchases/019b76da-3b39-77b1-aaa2-40e51ab1f388/quantity
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      quantity: 2
+    expect_status: 404

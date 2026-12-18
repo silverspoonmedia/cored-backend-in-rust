@@ -1,0 +1,61 @@
+name: identity-auth-guard
+surface: api
+description: >
+  F1h ports the credential surface: the JWT guard, the empty-body validation of every
+  credential request, and the account endpoints that sit behind `auth:api`. The bodies
+  behind these gates are proven in `crates/core-platform/tests/auth.rs` (JWT rotation and
+  the blacklist, TOTP, the sealed OAuth state, the authorize URL, the return-path
+  allowlist) and in the units beside each module; what this case pins is the wire an
+  unauthenticated or malformed caller sees, the part a handler cannot get wrong twice.
+
+  A guest `POST auth/login` with no body answers the 422 envelope with PHP's field
+  order, and a credential-less `GET auth/me` is the guard's 401, not a 404: both are the
+  answers the SPA's cold boot branches on. The route-lock keeps the handler rows as
+  named debt until F7 wires them to a router.
+steps:
+  - method: POST
+    route: api/v1/auth/login
+    path: /api/v1/auth/login
+    json: {}
+    expect_status: 422
+  - method: POST
+    route: api/v1/auth/register
+    path: /api/v1/auth/register
+    json: {}
+    expect_status: 422
+  - method: POST
+    route: api/v1/auth/forgot-password
+    path: /api/v1/auth/forgot-password
+    json: {}
+    expect_status: 422
+  - method: POST
+    route: api/v1/auth/two-factor/login
+    path: /api/v1/auth/two-factor/login
+    json: {}
+    expect_status: 422
+  - method: GET
+    route: api/v1/auth/me
+    path: /api/v1/auth/me
+    expect_status: 401
+  - method: POST
+    route: api/v1/auth/logout
+    path: /api/v1/auth/logout
+    headers:
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: POST
+    route: api/v1/auth/refresh
+    path: /api/v1/auth/refresh
+    headers:
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: POST
+    route: api/v1/auth/two-factor/setup
+    path: /api/v1/auth/two-factor/setup
+    expect_status: 401
+  - method: GET
+    route: api/v1/auth/discord/authorize-url
+    path: /api/v1/auth/discord/authorize-url
+    expect_status: 401
+# Every auth route is registered by the oracle and accounted for by `route-lock`; the rows
+# above are the answers a guest can reach today. The authenticated bodies stay owed to F7.

@@ -1,0 +1,266 @@
+name: invoice
+surface: api
+description: >
+  F5c-3's surface: the invoice list, its CSV export, the single-invoice read, and the two
+  finance reads. Every route sits behind `auth:api` plus `permission:view invoice`, so a guest
+  is `401 Bearer token is required.`, an unverifiable credential is `401 Token is invalid.`, and
+  a verified caller without the permission is `403`. `{invoice}` is an implicit route-model
+  binding declared `whereUuid`, so a non-uuid segment is the router's `404 Resource not found.`
+  and an unknown uuid is the binding's `404 Data not found.` — both **before** the guard. The
+  export and the two income reads bind nothing, so the guard speaks first there. `GET /invoices`
+  switches from a flat array to `{items, pagination}` when the query carries `page`, `per_page`,
+  or a filled `search`; `display_mode=query` alone does not.
+steps:
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices?page=1
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices?display_mode=query
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices?display_mode=full
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices?per_page=0
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/invoices
+    path: /api/v1/invoices?display_mode=full
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export?status=paid
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export?paid_from=2026-01-02&paid_to=2026-01-05
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export?status=nope
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/invoices/export
+    path: /api/v1/invoices/export?paid_from=2026-02-01&paid_to=2026-01-01
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income?basis=withdrawable_at
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income?from=2026-01-01&to=2026-01-02
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income?gateway=stripe
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income?per_page=0
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/payments/income
+    path: /api/v1/payments/income?from=2026-02-01&to=2026-01-01
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 422
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices?page=2
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payments/income/invoices
+    path: /api/v1/payments/income/invoices?per_page=1&page=2
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/invoices/{invoice}
+    path: /api/v1/invoices/abc
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  - method: GET
+    route: api/v1/invoices/{invoice}
+    path: /api/v1/invoices/abc
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 404
+  - method: GET
+    route: api/v1/invoices/{invoice}
+    path: /api/v1/invoices/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 404
+  - method: GET
+    route: api/v1/invoices/{invoice}
+    path: /api/v1/invoices/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: GET
+    route: api/v1/invoices/{invoice}
+    path: /api/v1/invoices/019b76da-3b39-77b1-aaa2-40e51ab1f388
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 404

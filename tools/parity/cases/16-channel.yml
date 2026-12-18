@@ -1,0 +1,390 @@
+name: channel
+surface: api
+description: >
+  F5c-4's surface: the channel list (buyer or `scope=admin`), the single-channel read, the two
+  activation switches, and the routing-policy sync. `{code}` is a plain string the controller
+  looks up itself, so nothing binds before the guard: a guest is `401 Bearer token is required.`
+  and an unverifiable credential `401 Token is invalid.` `{route}` is declared `whereUuid`, so a
+  segment that is not a uuid is the router's `404 Resource not found.` even without a credential,
+  while a uuid that is not a row answers the guard first and only then `findOrFail()`'s
+  `404 Data not found.` `scope=admin` is a second permission, read by the request's own
+  `authorize()` **before** its rules: a caller without `manage payment gateway` is `403` there,
+  and the sentence is the framework's untranslated `AuthorizationException` text.
+steps:
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+      X-SPA-Locale: id
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?subtotal=150000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?subtotal=abc
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 422
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?subtotal=
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=bogus
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 422
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?per_page=0
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 403
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin&subtotal=100000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels
+    path: /api/v1/payment-channels?scope=admin
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+      X-SPA-Locale: id
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:user
+    expect_status: 403
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+      X-SPA-Locale: id
+    expect_status: 200
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/nope
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    expect_status: 404
+  - method: GET
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/nope
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    expect_status: 404
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      is_active: true
+    expect_status: 401
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    json:
+      is_active: true
+    expect_status: 403
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/nope
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: true
+    expect_status: 404
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json: {}
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: null
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: 'yes'
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: true
+    expect_status: 200
+  - method: PUT
+    route: api/v1/payment-channels/{code}
+    path: /api/v1/payment-channels/va_bca
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+      X-SPA-Locale: id
+    json:
+      is_active: true
+    expect_status: 200
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/abc
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      is_active: true
+    expect_status: 404
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16cc00
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      is_active: true
+    expect_status: 401
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16cc00
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    json:
+      is_active: true
+    expect_status: 403
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16cc00
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: true
+    expect_status: 404
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16cc00
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      priority: 5
+    expect_status: 404
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16cc00
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      priority: 99999
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      is_active: true
+    expect_status: 401
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    json:
+      is_active: true
+    expect_status: 403
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      priority: 5
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+      X-SPA-Locale: id
+    json:
+      priority: 5
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      priority: '5'
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: 'x'
+    expect_status: 422
+  - method: PUT
+    route: api/v1/payment-channel-routes/{route}
+    path: /api/v1/payment-channel-routes/01a26ef2-1413-76d4-9a1d-73795d16ccb4
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json:
+      is_active: true
+    expect_status: 200
+  - method: POST
+    route: api/v1/payment-channels/sync-policy
+    path: /api/v1/payment-channels/sync-policy
+    headers:
+      X-SPA-Origin: '1'
+    json: {}
+    expect_status: 401
+  - method: POST
+    route: api/v1/payment-channels/sync-policy
+    path: /api/v1/payment-channels/sync-policy
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:finance
+    json: {}
+    expect_status: 403
+  - method: POST
+    route: api/v1/payment-channels/sync-policy
+    path: /api/v1/payment-channels/sync-policy
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer fixture:admin
+    json: {}
+    expect_status: 200

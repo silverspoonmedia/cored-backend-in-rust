@@ -1,0 +1,24 @@
+[package]
+name = "core-billing"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Billing: currency, service catalog, service purchases, payment gateway, invoices."
+
+[dependencies]
+core-platform = { workspace = true, features = ["database"] }
+laravel-rust = { workspace = true, features = ["database"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+laravel-rust = { workspace = true, features = ["database", "database-sqlite"] }
+
+[features]
+default = ["sqlite"]
+sqlite = ["laravel-rust/database-sqlite"]

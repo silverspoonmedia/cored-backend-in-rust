@@ -1,0 +1,13 @@
+﻿a@b => 200 OK
+user@localhost => 200 OK
+a@[127.0.0.1] => 200 OK
+"a b"@c.co => 200 OK
+plainaddress => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@b..c => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+.a@b.c => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@-b.c => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@b_c.d => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@b.c  => 200 OK
+a b@c.d => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@b.c#d => 422 {"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+a@1.2.3.4 => 200 OK

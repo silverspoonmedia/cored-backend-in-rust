@@ -1,0 +1,14 @@
+name: secure-defaults
+surface: api
+description: >
+  With the SPA marker present but no credentials, the API layer answers 401
+  `Bearer token is required.` before any controller, while an unknown path under
+  the authenticated group is a 404 `Resource not found.`. A broken guard chain
+  shows up as a body diff, not just a status diff.
+steps:
+  - method: GET
+    path: /api/v1/currencies
+    expect_status: 401
+  - method: GET
+    path: /api/v1/route-that-does-not-exist
+    expect_status: 404

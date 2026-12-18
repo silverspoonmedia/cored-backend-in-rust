@@ -1,0 +1,8 @@
+Server running at `http://127.0.0.1:8001`. Press Ctrl+C to stop.
+PROBE eq: 8591->true,74b5->true,e875->true,39c3->true | limit: [true, true, true, true] | pluck: [1, 1, 1, 1]
+PROBE by-email: Some(("01a26eb9-2e61-7e02-943b-563f45ac39c3",))
+PROBE roles_of seeded: User
+PROBE morph-filtered count: 4
+PROBE id-filtered: ["01a26eb9-2400-7a50-99e9-60e3c1899f41"]
+PROBE id-filtered old uuid: []
+GET     404  /api/v1/service-purchases/019b76da-ce8e-705c-a47c-6ed0781f6e3a  286.1ms

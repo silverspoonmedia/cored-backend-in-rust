@@ -1,0 +1,53 @@
+name: domain-access-and-activations
+surface: api
+description: >
+  F1e's two surfaces answer behind `auth:api` (+ `permission:view domain access` /
+  `view product activations`), so the oracle's answer to a guest is the guard's message and
+  the port must match it byte for byte — including the 401 split on whether a credential was
+  presented. The registry itself (headline labels, beta roles, the Public default, the
+  Root/Admin bypass, the activation state machine) is pinned beside this case by
+  `crates/core-platform/src/domain` (`registry`, `names`, `visibility`, `activations`,
+  `gate_tests`), and `app/tests/api.rs::the_domain_registry_binds_the_kernel_taxonomy` pins
+  the catalog the handlers read.
+steps:
+  - method: GET
+    route: api/v1/admin/domain-access
+    path: /api/v1/admin/domain-access
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: PUT
+    route: api/v1/admin/domain-access/{productKey}
+    path: /api/v1/admin/domain-access/Archivd
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      visibility: private
+    expect_status: 401
+  - method: GET
+    route: api/v1/product-activations
+    path: /api/v1/product-activations
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/product-activations/{productKey}
+    path: /api/v1/product-activations/Archivd
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/admin/product-activations
+    path: /api/v1/admin/product-activations
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/admin/product-activations/stats
+    path: /api/v1/admin/product-activations/stats
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401

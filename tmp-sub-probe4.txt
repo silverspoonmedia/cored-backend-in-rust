@@ -1,0 +1,33 @@
+﻿### gw no uuid
+STATUS 422
+{"message":"The payment gateway id field must be a valid UUID.","errors":{"payment_gateway_id":["The payment gateway id field must be a valid UUID."]}}
+### gw number
+STATUS 422
+{"message":"The payment gateway id field must be a valid UUID.","errors":{"payment_gateway_id":["The payment gateway id field must be a valid UUID."]}}
+### amount null
+STATUS 422
+{"message":"The amount field is required.","errors":{"amount":["The amount field is required."]}}
+### guest show unknown
+STATUS 404
+{"status":"error","message":"Data not found."}
+### expired show unknown
+STATUS 404
+{"status":"error","message":"Data not found."}
+### guest put unknown
+STATUS 404
+{"status":"error","message":"Data not found."}
+### guest put abc
+STATUS 404
+{"status":"error","message":"Resource not found."}
+### guest delete unknown
+STATUS 404
+{"status":"error","message":"Data not found."}
+### guest patch unknown
+STATUS 404
+{"status":"error","message":"Data not found."}
+### guest store bad
+STATUS 401
+{"status":"error","message":"Bearer token is required."}
+### user show unknown
+STATUS 404
+{"status":"error","message":"Data not found."}

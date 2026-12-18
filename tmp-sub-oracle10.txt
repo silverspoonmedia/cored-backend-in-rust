@@ -1,0 +1,75 @@
+﻿### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","subscriber_email":123}
+-> 422
+{"message":"The subscriber email field must be a string. (and 1 more error)","errors":{"subscriber_email":["The subscriber email field must be a string.","The subscriber email field must be a valid email address."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","subscriber_email":"nope"}
+-> 422
+{"message":"The subscriber email field must be a valid email address.","errors":{"subscriber_email":["The subscriber email field must be a valid email address."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","currency":"ID"}
+-> 422
+{"message":"The currency field must be 3 characters.","errors":{"currency":["The currency field must be 3 characters."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","trial_ends_at":"nope"}
+-> 422
+{"message":"The trial ends at field must be a valid date.","errors":{"trial_ends_at":["The trial ends at field must be a valid date."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","plan_description":123}
+-> 422
+{"message":"The plan description field must be a string.","errors":{"plan_description":["The plan description field must be a string."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","amount":[1]}
+-> 422
+{"message":"The amount field must be a number.","errors":{"amount":["The amount field must be a number."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","payment_gateway_id":123}
+-> 422
+{"message":"The payment gateway id field must be a valid UUID.","errors":{"payment_gateway_id":["The payment gateway id field must be a valid UUID."]}}
+
+### POST /api/v1/subscriptions {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR"}
+-> 201
+{"status":"success","message":"Subscription created successfully.","data":{"id":"01a2796e-92d5-7ddf-a1f3-da4908da6b1c","subscription_number":"SUB-20261215-JZPYWS","subscriber_name":"A","subscriber_email":"a@example.com","subscriber_phone":null,"plan_name":"P",...
+
+
+ID=01a2796e-92d5-7ddf-a1f3-da4908da6b1c
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"subscriber_name":""}
+-> 422
+{"message":"The subscriber name field must be a string.","errors":{"subscriber_name":["The subscriber name field must be a string."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"billing_cycle":""}
+-> 422
+{"message":"The selected billing cycle is invalid.","errors":{"billing_cycle":["The selected billing cycle is invalid."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"status":""}
+-> 422
+{"message":"The selected status is invalid.","errors":{"status":["The selected status is invalid."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"auto_renew":2}
+-> 422
+{"message":"The auto renew field must be true or false.","errors":{"auto_renew":["The auto renew field must be true or false."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"amount":"abc"}
+-> 422
+{"message":"The amount field must be a number.","errors":{"amount":["The amount field must be a number."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"trial_ends_at":"nope"}
+-> 422
+{"message":"The trial ends at field must be a valid date.","errors":{"trial_ends_at":["The trial ends at field must be a valid date."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"subscriber_phone":123}
+-> 422
+{"message":"The subscriber phone field must be a string.","errors":{"subscriber_phone":["The subscriber phone field must be a string."]}}
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"payment_gateway_id":"019b76da-3b39-77b1-aaa2-40e51ab1f388"}
+-> 200
+{"status":"success","message":"Subscription updated successfully.","data":{"id":"01a2796e-92d5-7ddf-a1f3-da4908da6b1c","subscription_number":"SUB-20261215-JZPYWS","subscriber_name":"A","subscriber_email":"a@example.com","subscriber_phone":null,"plan_name":"P",...
+
+### PATCH /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c {"cancellation_reason":123}
+-> 422
+{"message":"The cancellation reason field must be a string.","errors":{"cancellation_reason":["The cancellation reason field must be a string."]}}
+
+### DELETE /api/v1/subscriptions/01a2796e-92d5-7ddf-a1f3-da4908da6b1c 
+-> 200
+{"status":"success","message":"Subscription deleted successfully."}
+

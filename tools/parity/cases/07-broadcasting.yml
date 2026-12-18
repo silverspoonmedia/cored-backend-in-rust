@@ -1,0 +1,32 @@
+name: broadcasting-auth-and-realtime
+surface: api
+description: >
+  F1f's browser surface is `POST /api/v1/broadcasting/auth`, which PHP serves through
+  `Broadcast::auth()` behind `auth:api` + `throttle:broadcast`. The guest split (no
+  credential vs an unverifiable one) must match byte for byte, and the route must live under
+  `/api/v1` rather than the framework's CSRF-guarded web twin, because every client config
+  `BroadcastConnection` issues points there. The channel table, the registrar seam, the
+  client-safe Echo options, the three event payloads and the configured-driver gate are pinned
+  beside this case by `crates/core-platform/tests/broadcasting.rs` (publisher with the fake
+  transport, silence on an unconfigured driver, group-scoped channels, secret redaction) and
+  `crates/core-platform/src/broadcasting/{connection,endpoint,events,registry}`.
+steps:
+  - method: POST
+    route: api/v1/broadcasting/auth
+    path: /api/v1/broadcasting/auth
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      socket_id: '3.97'
+      channel_name: private-App.Models.User.1
+    expect_status: 401
+  - method: POST
+    route: api/v1/broadcasting/auth
+    path: /api/v1/broadcasting/auth
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      socket_id: '3.97'
+      channel_name: private-App.Models.User.1
+    expect_status: 401

@@ -1,0 +1,16 @@
+[package]
+name = "seed"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish = false
+description = "Deterministic seeder shared with the PHP oracle: writes the same rows (ids, timestamps, pivots) from tools/seed/fixtures.json."
+
+[[bin]]
+name = "seed"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { workspace = true }
+sha2 = "0.10"

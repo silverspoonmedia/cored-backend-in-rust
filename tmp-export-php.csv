@@ -1,0 +1,4 @@
+invoice_number,status,created_at,paid_at,currency,subtotal,payment_channel_fee,customer_gross_total,payment_channel_code,payment_gateway,route_role,settlement_days,fee_label,external_transaction_id,invoiceable_type
+INV-20260101-ABCDEF,pending,"2026-12-13 21:54:49",,IDR,149000,4000,153000,bca,midtrans,,,,,service_purchase
+INV-20260103-NOPQRS,partially_refunded,"2026-01-03 08:00:00","2026-01-06 10:00:00",IDR,49000,343,49343,qris,midtrans,only,1,0.7%,MID-78,service_purchase
+INV-20260102-HIJKLM,paid,"2026-01-02 08:00:00","2026-01-05 09:05:00",IDR,149000,4000,153000,va_bca,midtrans,fallback,2,"Rp 4.000",MID-77,subscription

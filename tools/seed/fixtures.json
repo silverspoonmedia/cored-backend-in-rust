@@ -1,0 +1,237 @@
+{
+  "$comment": "Single declarative seed for both backends. Every ID is derived from the stable `key` via UUID v7 keyed by the deterministic clock below, so the PHP seeder and the Rust seeder produce byte-identical rows. Do not add random or time-dependent fields here; add them to allowed_drift instead.",
+  "clock": {
+    "frozen_at": "2026-01-01T00:00:00Z",
+    "$why": "Both backends pin the clock to this instant while seeding, so created_at/updated_at are comparable in parity L3."
+  },
+  "locale": {
+    "default": "en",
+    "fallback": "en",
+    "supported": ["en", "id"]
+  },
+  "roles": [
+    { "key": "role:root", "name": "Root", "guard": "api", "domain_kind": "core", "level": 1 },
+    { "key": "role:admin", "name": "Admin", "guard": "api", "domain_kind": "core", "level": 100 },
+    { "key": "role:moderator", "name": "Moderator", "guard": "api", "domain_kind": "core", "level": 200 },
+    { "key": "role:management", "name": "Management", "guard": "api", "domain_kind": "core", "level": 300 },
+    { "key": "role:user", "name": "User", "guard": "api", "domain_kind": "core", "level": 400 }
+  ],
+  "permissions": [
+    { "key": "perm:view-user", "name": "view user" },
+    { "key": "perm:create-user", "name": "create user" },
+    { "key": "perm:edit-user", "name": "edit user" },
+    { "key": "perm:delete-user", "name": "delete user" },
+    { "key": "perm:view-menu", "name": "view menu" },
+    { "key": "perm:manage-menu", "name": "manage menu" },
+    { "key": "perm:restore-menu", "name": "restore menu" },
+    { "key": "perm:view-notification", "name": "view notification" },
+    { "key": "perm:view-activity-log", "name": "view activity log" },
+    { "key": "perm:view-error-log", "name": "view error log" },
+    { "key": "perm:view-payment-gateway", "name": "view payment gateway" },
+    { "key": "perm:manage-payment-gateway", "name": "manage payment gateway" },
+    { "key": "perm:view-inference-catalog", "name": "view inference catalog" },
+    { "key": "perm:manage-inference-catalog", "name": "manage inference catalog" },
+    { "key": "perm:view-ai-connections", "name": "view ai connections" },
+    { "key": "perm:manage-ai-connections", "name": "manage ai connections" },
+    { "key": "perm:view-invoice", "name": "view invoice" },
+    { "key": "perm:initiate-payment", "name": "initiate payment" },
+    { "key": "perm:view-subscription", "name": "view subscription" },
+    { "key": "perm:manage-subscription", "name": "manage subscription" },
+    { "key": "perm:view-service", "name": "view service" },
+    { "key": "perm:manage-service", "name": "manage service" },
+    { "key": "perm:purchase-service", "name": "purchase service" },
+    { "key": "perm:view-product-activations", "name": "view product activations" },
+    { "key": "perm:manage-product-activations", "name": "manage product activations" },
+    { "key": "perm:view-domain-access", "name": "view domain access" },
+    { "key": "perm:manage-domain-access", "name": "manage domain access" },
+    { "key": "perm:view-settings", "name": "view settings" },
+    { "key": "perm:manage-settings", "name": "manage settings" }
+  ],
+  "role_permissions": {
+    "role:root": [
+      "view user", "create user", "edit user", "delete user", "view menu", "manage menu", "restore menu",
+      "view notification", "view activity log", "view error log", "view payment gateway", "manage payment gateway",
+      "view inference catalog", "manage inference catalog", "view ai connections", "manage ai connections",
+      "view invoice", "initiate payment", "view subscription", "manage subscription", "view service", "manage service",
+      "purchase service", "view product activations", "manage product activations", "view domain access",
+      "manage domain access", "view settings", "manage settings"
+    ],
+    "role:admin": [
+      "view user", "create user", "edit user", "delete user", "view menu", "manage menu", "restore menu",
+      "view notification", "view activity log", "view error log", "view payment gateway", "manage payment gateway",
+      "view inference catalog", "manage inference catalog", "view ai connections", "manage ai connections",
+      "view invoice", "initiate payment", "view subscription", "manage subscription", "view service", "manage service",
+      "purchase service", "view product activations", "manage product activations", "view domain access",
+      "manage domain access", "view settings", "manage settings"
+    ],
+    "role:moderator": [
+      "view user", "create user", "edit user", "view menu", "manage menu", "restore menu", "view notification",
+      "view payment gateway", "view inference catalog", "view ai connections", "view invoice", "initiate payment",
+      "view subscription", "manage subscription", "view service", "purchase service", "view product activations"
+    ],
+    "role:management": [
+      "view user", "view menu", "view notification", "view payment gateway", "view inference catalog",
+      "view ai connections", "view invoice", "view subscription", "view service", "view product activations"
+    ],
+    "role:user": ["view notification", "view service", "purchase service"]
+  },
+  "users": [
+    {
+      "key": "user:root",
+      "name": "Root User",
+      "email": "root@example.com",
+      "password": "123456789",
+      "role": "role:root",
+      "locale": "en",
+      "email_verified_at": "2026-01-01T00:00:00Z",
+      "external_id": "ext-root"
+    },
+    {
+      "key": "user:admin",
+      "name": "Admin User",
+      "email": "admin@example.com",
+      "password": "123456789",
+      "role": "role:admin",
+      "locale": "en",
+      "email_verified_at": "2026-01-01T00:00:00Z",
+      "external_id": "ext-admin"
+    },
+    {
+      "key": "user:manager",
+      "name": "Manager User",
+      "email": "manager@example.com",
+      "password": "123456789",
+      "role": "role:management",
+      "locale": "en",
+      "email_verified_at": "2026-01-01T00:00:00Z",
+      "external_id": "ext-manager"
+    },
+    {
+      "key": "user:moderator",
+      "name": "Finance Controller",
+      "email": "finance@example.com",
+      "password": "123456789",
+      "role": "role:moderator",
+      "locale": "id",
+      "email_verified_at": "2026-01-01T00:00:00Z",
+      "external_id": "ext-finance"
+    },
+    {
+      "key": "user:user",
+      "name": "Regular User",
+      "email": "user@example.com",
+      "password": "123456789",
+      "role": "role:user",
+      "locale": "en",
+      "email_verified_at": "2026-01-01T00:00:00Z",
+      "external_id": "ext-user"
+    },
+    {
+      "key": "user:unverified",
+      "name": "Unverified User",
+      "email": "unverified@example.com",
+      "password": "123456789",
+      "role": "role:user",
+      "locale": "en",
+      "email_verified_at": null,
+      "external_id": "ext-unverified"
+    }
+  ],
+  "menus": [
+    {
+      "key": "menu:dashboard",
+      "type": "h",
+      "layout": "sidebar",
+      "order": 1,
+      "audience": "auth",
+      "route": "dashboard",
+      "icon": "home",
+      "name": { "en": "Dashboard", "id": "Dasbor" },
+      "description": { "en": "Overview", "id": "Ringkasan" },
+      "roles": ["role:root", "role:admin", "role:moderator", "role:management", "role:user"]
+    },
+    {
+      "key": "menu:users",
+      "type": "h",
+      "layout": "sidebar",
+      "order": 2,
+      "audience": "auth",
+      "route": "users.index",
+      "icon": "users",
+      "name": { "en": "Users", "id": "Pengguna" },
+      "description": { "en": "User management", "id": "Manajemen pengguna" },
+      "roles": ["role:root", "role:admin", "role:moderator", "role:management"]
+    },
+    {
+      "key": "menu:settings",
+      "type": "c",
+      "parent": "menu:users",
+      "layout": "sidebar",
+      "order": 1,
+      "audience": "auth",
+      "route": "settings.index",
+      "icon": "settings",
+      "name": { "en": "Settings", "id": "Pengaturan" },
+      "description": { "en": "Platform settings", "id": "Pengaturan platform" },
+      "roles": ["role:root", "role:admin"]
+    }
+  ],
+  "currencies": [
+    { "code": "IDR", "name": "Indonesian Rupiah", "symbol": "Rp", "decimal_places": 0, "is_default": true },
+    { "code": "USD", "name": "US Dollar", "symbol": "$", "decimal_places": 2, "is_default": false }
+  ],
+  "services": [
+    {
+      "key": "service:workspace_pro",
+      "code": "workspace_pro",
+      "name": "Workspace Pro",
+      "description": "Managed workspace plan",
+      "billing_interval": "monthly",
+      "plan_kind": "main",
+      "storage_bytes": 0,
+      "status": "active",
+      "prices": { "IDR": 149000, "USD": 9.99 }
+    },
+    {
+      "key": "service:storage_addon",
+      "code": "storage_addon",
+      "name": "Storage Addon",
+      "description": "Extra storage per unit",
+      "billing_interval": "monthly",
+      "plan_kind": "addon",
+      "storage_bytes": 5368709120,
+      "status": "active",
+      "prices": { "IDR": 49000, "USD": 3.49 }
+    },
+    {
+      "key": "service:workspace_free",
+      "code": "workspace_free",
+      "name": "Workspace Free",
+      "description": "Free starter workspace",
+      "billing_interval": "monthly",
+      "plan_kind": "main",
+      "storage_bytes": 0,
+      "status": "active",
+      "prices": {}
+    },
+    {
+      "key": "service:legacy_draft",
+      "code": "legacy_draft",
+      "name": "Legacy Draft",
+      "description": null,
+      "billing_interval": "yearly",
+      "plan_kind": "main",
+      "storage_bytes": 0,
+      "status": "draft",
+      "prices": { "IDR": 999000 }
+    }
+  ],
+  "notification_types": [
+    { "type": "user_created", "notify_subject_user": false, "roles": ["role:root", "role:admin"] },
+    { "type": "payment_paid", "notify_subject_user": true, "roles": ["role:root", "role:admin"] }
+  ],
+  "allowed_drift": {
+    "$why": "Fields a differential comparison must tokenize instead of compare literally. Keep this list short and justified; anything here weakens the gate.",
+    "fields": ["id", "created_at", "updated_at", "deleted_at", "email_verified_at", "last_seen_at", "first_seen_at"]
+  }
+}

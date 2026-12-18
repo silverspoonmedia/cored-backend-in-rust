@@ -1,0 +1,55 @@
+name: currency
+surface: api
+description: >
+  F5a's surface: the currency catalog and the settlement pointer. `GET /currencies`
+  needs `view settings`; `PUT /currencies/{code}` needs `manage settings` and binds the
+  code as the primary key, so a code with no row is a 404 after the guard, never a 422.
+  The update also validates the two flags before the permission check, and both answer
+  inside the versioned API's envelope. A caller with no token is the guard's 401; a caller
+  with an unverifiable one is the guard's `Token is invalid.`, identical to every other
+  `auth:api` row.
+steps:
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    without: [X-SPA-Origin]
+    expect_status: 403
+  - method: PUT
+    route: api/v1/currencies/{code}
+    path: /api/v1/currencies/IDR
+    headers:
+      X-SPA-Origin: '1'
+    json:
+      is_active: true
+    expect_status: 401
+  - method: PUT
+    route: api/v1/currencies/{code}
+    path: /api/v1/currencies/IDR
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      is_active: true
+    expect_status: 401
+  - method: PUT
+    route: api/v1/currencies/{code}
+    path: /api/v1/currencies/IDR
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      is_settlement: 'maybe'
+    expect_status: 401

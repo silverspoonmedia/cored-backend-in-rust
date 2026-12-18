@@ -1,0 +1,19 @@
+﻿### id=01a27788-cc08-7c0c-8ef1-eb2206091946
+### guest put existing
+STATUS 401
+{"status":"error","message":"Bearer token is required."}
+### user put existing
+STATUS 403
+{"status":"error","message":"You are not authorized to perform this action."}
+### user delete existing
+STATUS 403
+{"status":"error","message":"You are not authorized to perform this action."}
+### admin patch metadata
+STATUS 200
+{"status":"success","message":"Subscription updated successfully.","data":{"id":"01a27788-cc08-7c0c-8ef1-eb2206091946","subscription_number":"SUB-20261215-KVXHT2","subscriber_name":"G","subscriber_email":"g@example.com","subscriber_phone":"0812","plan_name":"P","plan_description":null,"billing_cycle":"weekly","amount":"500.00","amount_formatted":"IDR 500.00","currency":"IDR","status":"trial","trial_ends_at":null,"trial_ends_at_formatted":null,"trial_ends_at_human":null,"started_at":null,"started_at_formatted":null,"started_at_human":null,"expires_at":null,"expires_at_formatted":null,"expires_at_human":null,"auto_renew":true,"cancelled_at":"2026-12-01T00:00:00+00:00","cancelled_at_formatted":
+### admin patch bad
+STATUS 200
+{"status":"success","message":"Subscription updated successfully.","data":{"id":"01a27788-cc08-7c0c-8ef1-eb2206091946","subscription_number":"SUB-20261215-KVXHT2","subscriber_name":"G","subscriber_email":"g@example.com","subscriber_phone":"0812","plan_name":"P","plan_description":null,"billing_cycle":"weekly","amount":"500.00","amount_formatted":"IDR 500.00","currency":"IDR","status":"trial","trial_ends_at":null,"trial_ends_at_formatted":null,"trial_ends_at_human":null,"started_at":null,"started_at_formatted":null,"started_at_human":null,"expires_at":null,"expires_at_formatted":null,"expires_at_human":null,"auto_renew":true,"cancelled_at":"2026-12-01T00:00:00+00:00","cancelled_at_formatted":
+### admin delete
+STATUS 200
+{"status":"success","message":"Subscription deleted successfully."}

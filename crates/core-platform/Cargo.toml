@@ -1,0 +1,40 @@
+[package]
+name = "core-platform"
+edition.workspace = true
+rust-version.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Cored kernel: support, identity hub, settings, encryption, domain access, product activations."
+
+[features]
+default = ["database"]
+database = ["laravel-rust/database"]
+postgres = ["laravel-rust/database-postgres"]
+mysql = ["laravel-rust/database-mysql"]
+sqlite = ["laravel-rust/database-sqlite"]
+
+[dependencies]
+laravel-rust = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+async-trait = "0.1"
+
+# Tier C: the envelope's AES-256-GCM seal, its SHA-256 fingerprint and the DEK's HMAC.
+aes-gcm = "0.11"
+base64 = "0.22"
+hmac = "0.13"
+sha2 = "0.11"
+getrandom = "0.4"
+
+# The 2FA enrolment QR: chillerlan's SVG matrix, drawn by the pure-Rust encoder.
+qrcode = { version = "0.15", default-features = false }
+sha1 = "0.11"
+
+[dev-dependencies]
+laravel-rust = { workspace = true, features = ["database", "database-sqlite"] }
+cookie = "0.18"
+http-body-util = "0.1"

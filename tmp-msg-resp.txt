@@ -1,0 +1,1 @@
+{"message":"The platform jwt ttl field must be an integer. (and 1 more error)","errors":{"platform_jwt_ttl":["The platform jwt ttl field must be an integer."],"platform_notifications_delivery":["The selected platform notifications delivery is invalid."]}}

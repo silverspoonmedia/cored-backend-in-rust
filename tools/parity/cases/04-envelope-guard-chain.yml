@@ -1,0 +1,35 @@
+name: envelope-guard-chain
+surface: api
+description: >
+  The error envelope is a wire contract, not decoration: every `/api/v1` failure
+  answers `{status: "error", message}` and nothing else. The 401 splits on
+  whether a credential was presented — PHP's `bearerToken()` decides between
+  `Bearer token is required.` and `Token is invalid.` — and the SPA marker runs
+  ahead of the guard, so a caller missing both gets 403, not 401. A port that
+  answers 401 for both, or leaks a framework body, fails on the message alone.
+steps:
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    expect_status: 401
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    headers:
+      Authorization: Bearer not-a-real-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/currencies
+    path: /api/v1/currencies
+    without: [X-SPA-Origin]
+    expect_status: 403
+  - method: GET
+    path: /api/v1/route-that-does-not-exist
+    headers:
+      Authorization: Bearer not-a-real-token
+    expect_status: 404
+# Guest surface still answered by the placeholder table: the case records the contract,
+# `route-lock` keeps the debt. Move a line to `steps:` the moment its handler lands — a
+# login that answers `Resource not found.` is exactly the diff this gate must not hide.
+pending:
+  - POST /api/v1/auth/login

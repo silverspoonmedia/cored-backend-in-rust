@@ -1,0 +1,239 @@
+test: tools/parity/src/lockfile.rs
+
+# Every `METHOD /uri` the oracle registers at `/api/v1/*` is either `ported` (a Rust test
+# proves the port) or `pending` (a domain still owed; the reason names what retires it).
+# `parity route-lock` fails on a route that is neither, and on an entry the oracle no
+# longer serves. Shrink `pending` as the ports land; never widen it to hide a gap.
+#
+# `php tools/parity/php-routes.php` records the oracle dump this file is audited against
+# (`baseline/php-v1-routes.jsonl`); `tools/parity/gen-lock.ps1` scaffolds the keys a
+# domain still owes after the oracle gains a route.
+
+ported:
+  - test: app/tests/api.rs the_broadcasting_auth_route_takes_the_authenticated_guard
+    routes:
+      - 'POST /api/v1/broadcasting/auth'
+  - test: settings_routes_take_the_placeholder_guard
+    routes:
+      - 'GET /api/v1/admin/settings/groups'
+      - 'GET /api/v1/admin/settings/{group}'
+      - 'PUT /api/v1/admin/settings/{group}'
+  - test: app/tests/api.rs the_domain_access_routes_take_the_authenticated_guard
+    routes:
+      - 'GET /api/v1/admin/domain-access'
+      - 'PUT /api/v1/admin/domain-access/{productKey}'
+  - test: crates/core-navigation/tests/navigation.rs
+    routes:
+      - 'GET /api/v1/navigation/lookups/menus'
+      - 'GET /api/v1/navigation/menus'
+      - 'POST /api/v1/navigation/menus'
+      - 'GET /api/v1/navigation/menus/layouts'
+      - 'GET /api/v1/navigation/menus/list'
+      - 'GET /api/v1/navigation/menus/trashed'
+      - 'GET /api/v1/navigation/menus/{menu}'
+      - 'PUT|PATCH /api/v1/navigation/menus/{menu}'
+      - 'DELETE /api/v1/navigation/menus/{menu}'
+      - 'POST /api/v1/navigation/menus/{menu}/restore'
+  - test: crates/core-notification/tests/notification.rs
+    routes:
+      - 'GET /api/v1/admin/notification-audiences'
+      - 'GET /api/v1/admin/notification-audiences/{type}'
+      - 'PUT /api/v1/admin/notification-audiences/{type}'
+      - 'GET /api/v1/notifications'
+      - 'POST /api/v1/notifications/read-all'
+      - 'GET /api/v1/notifications/unread-count'
+      - 'POST /api/v1/notifications/{notification}/read'
+  - test: app/tests/audit.rs the_audit_readers_match_php_route_binding_order
+    routes:
+      - 'GET /api/v1/activity-logs'
+      - 'GET /api/v1/activity-logs/{activity}'
+      - 'GET /api/v1/users/{user}/activity-logs'
+      - 'GET /api/v1/error-logs'
+      - 'GET /api/v1/error-logs/{errorLog}'
+      - 'PATCH /api/v1/error-logs/{errorLog}/status'
+
+  - test: app/tests/invoice.rs the_invoice_readers_match_php_guard_and_binding_order
+    routes:
+      - 'GET /api/v1/invoices'
+      - 'GET /api/v1/invoices/export'
+      - 'GET /api/v1/invoices/{invoice}'
+      - 'GET /api/v1/payments/income'
+      - 'GET /api/v1/payments/income/invoices'
+  - test: app/tests/invoice.rs the_invoice_checkout_routes_match_php_guard_and_binding_order
+    routes:
+      - 'GET /api/v1/invoices/{invoice}/checkout-channels'
+      - 'POST /api/v1/invoices/{invoice}/channel-checkout'
+  - test: app/tests/subscription.rs the_subscription_collection_routes_answer_the_guard_first
+    routes:
+      - 'GET /api/v1/subscriptions'
+      - 'GET /api/v1/subscriptions/{subscription}'
+      - 'POST /api/v1/subscriptions'
+      - 'PUT|PATCH /api/v1/subscriptions/{subscription}'
+      - 'DELETE /api/v1/subscriptions/{subscription}'
+
+pending:
+  # F1g/F1h — identity hub and JWT guard.
+  #
+  # F1g landed the domain layer: `User`/`Role`/`Permission`/`OAuthAccount`, the Spatie ladder
+  # (`RoleService`, `DatabaseRbac`, `DatabaseUserStore`), `UserPolicy`, the three mutation
+  # requests plus the lookup request, both resources, and `LookupService` — proven by
+  # `crates/core-platform/tests/identity.rs` and the units beside each module. What is still
+  # owed here is the wire: route-model bound handlers over those services (F7). F1h landed the
+  # JWT guard, the throttle, TOTP, reset/verification and Discord, pinned by 	ests/auth.rs.
+  - area: identity
+    reason: F7 handlers over the F1g services; the F1h credential services are pinned by crates/core-platform/tests/auth.rs
+    routes:
+      - 'POST /api/v1/auth/register'
+      # The JWT guard (F1h) and its credential services: crates/core-platform/tests/auth.rs.
+      - 'POST /api/v1/auth/login'
+      - 'POST /api/v1/auth/logout'
+      - 'POST /api/v1/auth/refresh'
+      - 'GET /api/v1/auth/me'
+      # The account surfaces the same services answer: reset, verification, TOTP, Discord.
+      - 'PUT /api/v1/auth/password'
+      - 'POST /api/v1/auth/locale'
+      - 'POST /api/v1/auth/forgot-password'
+      - 'POST /api/v1/auth/reset-password'
+      - 'POST /api/v1/auth/email/verification-notification'
+      - 'GET /api/v1/auth/email/verify/{id}/{hash}'
+      - 'GET /api/v1/auth/discord/authorize-url'
+      - 'POST /api/v1/auth/two-factor/setup'
+      - 'POST /api/v1/auth/two-factor/confirm'
+      - 'POST /api/v1/auth/two-factor/disable'
+      - 'POST /api/v1/auth/two-factor/login'
+      - 'GET /api/v1/lookups/roles'
+      - 'GET /api/v1/lookups/users'
+      - 'GET /api/v1/users'
+      - 'POST /api/v1/users'
+      - 'GET /api/v1/users/assignable-roles'
+      - 'GET /api/v1/users/{user}'
+      - 'PUT|PATCH /api/v1/users/{user}'
+      - 'DELETE /api/v1/users/{user}'
+      - 'GET /api/v1/users/{user}/activity-logs'
+      - 'GET /api/v1/profile/connections'
+      - 'DELETE /api/v1/profile/connections/{oauth_provider}'
+      - 'POST /api/v1/profile/connections/{oauth_provider}/sync'
+
+  # F7 — batch, CSRF nonce, core-hub read half.
+  - area: transport
+    reason: the host's batch, CSRF and core-hub handlers (F1f locked `broadcasting/auth`)
+    routes:
+      - 'POST /api/v1/batch'
+      - 'GET /api/v1/csrf'
+      - 'GET /api/v1/core-hub/entitlement'
+
+  # F1e — product activations (domain access landed with F1e; see `ported`).
+  - area: domain-access
+    reason: F1e (DomainManager registry, visibility gates, activations)
+    routes:
+      - 'GET /api/v1/admin/ping'
+      - 'GET /api/v1/admin/product-activations'
+      - 'GET /api/v1/admin/product-activations/products'
+      - 'GET /api/v1/admin/product-activations/products/{productKey}'
+      - 'GET /api/v1/admin/product-activations/products/{productKey}/users/{userId}'
+      - 'GET /api/v1/admin/product-activations/stats'
+      - 'GET /api/v1/admin/product-activations/{productActivation}'
+      - 'POST /api/v1/admin/product-activations/{productActivation}/approve'
+      - 'POST /api/v1/admin/product-activations/{productActivation}/reactivate'
+      - 'POST /api/v1/admin/product-activations/{productActivation}/reject'
+      - 'POST /api/v1/admin/product-activations/{productActivation}/suspend'
+      - 'GET /api/v1/product-activations'
+      - 'GET /api/v1/product-activations/{productKey}'
+
+  # F4 — audit: both readers answer behind `auth:api` + `view activity log` /
+  # `view error log`, pinned by `app/tests/audit.rs` and the differential in
+  # `tools/parity/cases/12-audit.yml`. The subject history shares the identity route's row.
+
+  # F5a — currency.
+  - area: currency
+    reason: F5a (ExchangeRateService, rounding, cache TTL)
+    routes:
+      - 'GET /api/v1/currencies'
+      - 'PUT /api/v1/currencies/{code}'
+
+  # F5b — service catalog.
+  - area: service
+    reason: F5b (services, purchases, entitlements, subscriptions)
+    routes:
+      - 'GET /api/v1/services'
+      - 'POST /api/v1/services'
+      - 'GET /api/v1/services/options'
+      - 'GET /api/v1/services/{service}'
+      - 'PUT /api/v1/services/{service}'
+      - 'DELETE /api/v1/services/{service}'
+      - 'POST /api/v1/services/{service}/checkout'
+      - 'GET /api/v1/service-purchases/{purchase}'
+      - 'PATCH /api/v1/service-purchases/{purchase}/quantity'
+
+  # F5c — payment gateway.
+  - area: payment-gateway
+    reason: F5c (routing YAML, channels, providers, webhooks)
+    routes:
+      - 'GET /api/v1/payment-channels'
+      - 'POST /api/v1/payment-channels/sync-policy'
+      - 'GET /api/v1/payment-channels/{code}'
+      - 'PUT /api/v1/payment-channels/{code}'
+      - 'PUT /api/v1/payment-channel-routes/{route}'
+      - 'GET /api/v1/payment-gateways'
+      - 'POST /api/v1/payment-gateways'
+      - 'GET /api/v1/payment-gateways/{payment_gateway}'
+      - 'PUT|PATCH /api/v1/payment-gateways/{payment_gateway}'
+      - 'DELETE /api/v1/payment-gateways/{payment_gateway}'
+      - 'POST /api/v1/payments/providers/ipaymu/invoices/{invoice}/sync-status'
+      - 'POST /api/v1/payments/providers/ipaymu/snap/token'
+      - 'POST /api/v1/payments/providers/ipaymu/transactions/charge'
+      - 'GET /api/v1/payments/providers/ipaymu/transactions/{orderId}'
+      - 'POST /api/v1/payments/providers/midtrans/invoices/{invoice}/sync-status'
+      - 'POST /api/v1/payments/providers/midtrans/snap/token'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/charge'
+      - 'GET /api/v1/payments/providers/midtrans/transactions/{orderId}'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/{orderId}/approve'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/{orderId}/cancel'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/{orderId}/deny'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/{orderId}/expire'
+      - 'POST /api/v1/payments/providers/midtrans/transactions/{orderId}/refund'
+
+  # F6 — AI.
+  - area: ai
+    reason: F6a (inference) and F6b (connections)
+    routes:
+      - 'GET /api/v1/inference/model-cards'
+      - 'POST /api/v1/inference/model-cards'
+      - 'GET /api/v1/inference/model-cards/{model_card}'
+      - 'PUT|PATCH /api/v1/inference/model-cards/{model_card}'
+      - 'DELETE /api/v1/inference/model-cards/{model_card}'
+      - 'GET /api/v1/inference/providers'
+      - 'POST /api/v1/inference/providers'
+      - 'GET /api/v1/inference/providers/{provider}'
+      - 'PUT|PATCH /api/v1/inference/providers/{provider}'
+      - 'DELETE /api/v1/inference/providers/{provider}'
+      - 'PUT /api/v1/inference/providers/{provider}/rates'
+      - 'GET /api/v1/inference/usage-events'
+      - 'GET /api/v1/inference/usage/overview'
+      - 'GET /api/v1/ai/connections'
+      - 'POST /api/v1/ai/connections'
+      - 'GET /api/v1/ai/connections/{connection}'
+      - 'PATCH /api/v1/ai/connections/{connection}'
+      - 'DELETE /api/v1/ai/connections/{connection}'
+      - 'POST /api/v1/ai/connections/{connection}/default'
+      - 'POST /api/v1/ai/connections/{connection}/test'
+
+exempt:
+  # The oracle's own bootstrap and listener surfaces, none of which is a client contract the
+  # SPA calls: the root closure, the framework's auth/broadcast/storage internals, and the
+  # host-only internal sync endpoints PHP serves to the sibling hub.
+  GET / : the JSON root, exercised by the parity smoke case rather than this gate
+  POST /broadcasting/auth: the SPA asks `/api/v1/broadcasting/auth`, which `transport` locks
+  GET /storage/{path}: framework file serving, no handler of ours
+  PUT /storage/{path}: framework signed upload, no handler of ours
+  GET /whatsup: the framework health check, no handler of ours
+  POST /internal/v1/entitlement/change: hub-to-app sync, not a client surface
+  POST /internal/v1/identity/sync: hub-to-app sync, not a client surface
+  GET /internal/v1/ping: hub-to-app sync, not a client surface
+  GET /apps/auth/discord/callback: the browser callback, locked as a web route with the Discord port
+  GET|POST /payment/ipaymu/return: the provider redirect, locked as a web route with the payment port
+  GET|POST /payment/ipaymu/cancel: the provider redirect, locked as a web route with the payment port
+  GET /api/v1/payments/providers/midtrans/webhook: the provider signature is the gate, not the SPA marker
+  POST /api/v1/payments/providers/midtrans/webhook: the provider signature is the gate, not the SPA marker
+  GET /api/v1/payments/providers/ipaymu/webhook: the provider signature is the gate, not the SPA marker
+  POST /api/v1/payments/providers/ipaymu/webhook: the provider signature is the gate, not the SPA marker

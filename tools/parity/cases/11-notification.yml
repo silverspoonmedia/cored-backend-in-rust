@@ -1,0 +1,61 @@
+name: notifications
+surface: api
+description: >
+  F3's surface: the bell feed and the admin audience screen. Every row sits behind
+  `auth:api` plus `view notification` (feed) or `view settings` / `manage settings`
+  (audiences). A `{notification}` path binds through route-model binding, which PHP
+  answers `404 Data not found.` for an id that is not a row — before the guard runs.
+  The audience resolution, visibility rule, read state, row actions and localized
+  rendering are pinned beside this case by `crates/core-notification/tests/notification.rs`.
+steps:
+  - method: GET
+    route: api/v1/notifications
+    path: /api/v1/notifications
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/notifications/unread-count
+    path: /api/v1/notifications/unread-count
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: POST
+    route: api/v1/notifications/read-all
+    path: /api/v1/notifications/read-all
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  # `{notification}` binds before the guard: an id that is not a row is `404` to a guest.
+  - method: POST
+    route: api/v1/notifications/{notification}/read
+    path: /api/v1/notifications/0190a3f1-0000-7000-8000-000000000000/read
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: GET
+    route: api/v1/admin/notification-audiences
+    path: /api/v1/admin/notification-audiences
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/admin/notification-audiences/{type}
+    path: /api/v1/admin/notification-audiences/user_created
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: PUT
+    route: api/v1/admin/notification-audiences/{type}
+    path: /api/v1/admin/notification-audiences/user_created
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      notify_subject_user: false
+      roles: []
+      users: []
+    expect_status: 401

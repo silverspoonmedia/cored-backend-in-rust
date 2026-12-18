@@ -1,0 +1,82 @@
+name: navigation-menus
+surface: api
+description: >
+  F2's surface: the tree and its layouts answer `jwt.optional` (a guest gets the tree, a
+  token narrows it to its viewer), and every other row sits behind `auth:api` plus the
+  `view menu` / `manage menu` / `restore menu` permissions. A `{menu}` path binds through
+  route-model binding, which PHP answers `404 Data not found.` for an id that is not a row
+  — before the guard runs. The tree's shape, visibility gates, ordering, resources and row
+  actions are pinned beside this case by `crates/core-navigation/tests/navigation.rs`.
+steps:
+  - method: GET
+    route: api/v1/navigation/menus/layouts
+    path: /api/v1/navigation/menus/layouts
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 200
+  - method: GET
+    route: api/v1/navigation/menus
+    path: /api/v1/navigation/menus
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 200
+  - method: GET
+    route: api/v1/navigation/menus/list
+    path: /api/v1/navigation/menus/list
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  - method: GET
+    route: api/v1/navigation/menus/trashed
+    path: /api/v1/navigation/menus/trashed
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/navigation/lookups/menus
+    path: /api/v1/navigation/lookups/menus
+    headers:
+      X-SPA-Origin: '1'
+    expect_status: 401
+  # `{menu}` binds through route-model binding, which answers `404 Data not found.` for an
+  # id that is not a row — before the guard runs, exactly as PHP does.
+  - method: GET
+    route: api/v1/navigation/menus/{menu}
+    path: /api/v1/navigation/menus/0190a3f1-0000-7000-8000-000000000000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: PUT
+    route: api/v1/navigation/menus/{menu}
+    path: /api/v1/navigation/menus/0190a3f1-0000-7000-8000-000000000000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      name: Dashboard
+    expect_status: 404
+  - method: PATCH
+    route: api/v1/navigation/menus/{menu}
+    path: /api/v1/navigation/menus/0190a3f1-0000-7000-8000-000000000000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    json:
+      name: Dashboard
+    expect_status: 404
+  - method: DELETE
+    route: api/v1/navigation/menus/{menu}
+    path: /api/v1/navigation/menus/0190a3f1-0000-7000-8000-000000000000
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404
+  - method: POST
+    route: api/v1/navigation/menus/{menu}/restore
+    path: /api/v1/navigation/menus/0190a3f1-0000-7000-8000-000000000000/restore
+    headers:
+      X-SPA-Origin: '1'
+      Authorization: Bearer expired-token
+    expect_status: 404

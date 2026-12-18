@@ -1,0 +1,29 @@
+﻿probe id = 01a27730-659e-7c93-9aeb-5ce823181d82 inv=
+### show no-invoice row
+STATUS 200
+{"status":"success","message":"Subscription retrieved successfully.","data":{"id":"01a27730-659e-7c93-9aeb-5ce823181d82","subscription_number":"SUB-20261215-EJJUKZ","subscriber_name":"NoInvoice","subscriber_email":"ni@example.com","subscriber_phone":null,"plan_name":"P","plan_description":null,"billing_cycle":"monthly","amount":"1000.00","amount_formatted":"IDR 1,000.00","currency":"IDR","status":"trial","trial_ends_at":null,"trial_ends_at_formatted":null,"trial_ends_at_human":null,"started_at":null,"started_at_formatted":null,"started_at_human":null,"expires_at":null,"expires_at_formatted":null,"expires_at_human":null,"auto_renew":true,"cancelled_at":null,"cancelled_at_formatted":null,"cancelled_at_human":null,"invoice":null,"created_at":"2026-12-15T00:53:10+00:00","created_at_formatted":"15 Dec 2026 00:53","created_at_human":"4 hours ago","updated_at":"2026-12-15T00:53:10+00:00","updated_at_formatted":"15 Dec 2026 00:53","updated_at_human":"4 hours ago"}}
+-----
+### guest PUT unknown uuid
+STATUS 404
+{"status":"error","message":"Data not found."}
+-----
+### admin PUT unknown uuid
+STATUS 404
+{"status":"error","message":"Data not found."}
+-----
+### admin PUT non-uuid
+STATUS 404
+{"status":"error","message":"Resource not found."}
+-----
+### guest DELETE unknown uuid
+STATUS 404
+{"status":"error","message":"Data not found."}
+-----
+### user DELETE existing
+STATUS 403
+{"status":"error","message":"You are not authorized to perform this action."}
+-----
+### user PATCH unknown uuid
+STATUS 404
+{"status":"error","message":"Data not found."}
+-----

@@ -1,0 +1,28 @@
+﻿### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","payment_gateway_id":null}
+STATUS 422
+{"message":"The payment gateway id field must be a valid UUID.","errors":{"payment_gateway_id":["The payment gateway id field must be a valid UUID."]}}
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","payment_gateway_id":"abc"}
+STATUS 422
+{"message":"The payment gateway id field must be a valid UUID.","errors":{"payment_gateway_id":["The payment gateway id field must be a valid UUID."]}}
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","metadata":"x"}
+STATUS 422
+{"message":"The metadata field must be an array.","errors":{"metadata":["The metadata field must be an array."]}}
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","auto_renew":"0"}
+STATUS 201
+{"status":"success","message":"Subscription created successfully.","data":{"id":"01a2782f-db60-78d0-8cdd-f2d9ca2d4a8b","subscription_number":"SUB-2026
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1,"currency":"IDR","auto_renew":"yes"}
+STATUS 422
+{"message":"The auto renew field must be true or false.","errors":{"auto_renew":["The auto renew field must be true or false."]}}
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":1.999,"currency":"IDR"}
+STATUS 201
+{"status":"success","message":"Subscription created successfully.","data":{"id":"01a2782f-e2ea-7cb8-9dec-10a426f07ca3","subscription_number":"SUB-2026
+-----
+### POST {"subscriber_name":"A","subscriber_email":"a@example.com","plan_name":"P","billing_cycle":"monthly","amount":true,"currency":"IDR"}
+STATUS 422
+{"message":"The amount field must be a number.","errors":{"amount":["The amount field must be a number."]}}
+-----

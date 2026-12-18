@@ -1,0 +1,10 @@
+﻿
+== [en] max string -> 401 {"status":"error","message":"Token is invalid."}
+== [id] max string -> 401 {"status":"error","message":"Token is invalid."}
+== [id] int bad -> 401 {"status":"error","message":"Token is invalid."}
+== [id] numeric bad -> 401 {"status":"error","message":"Token is invalid."}
+== [id] bool bad -> 401 {"status":"error","message":"Token is invalid."}
+== [id] string bad -> 401 {"status":"error","message":"Token is invalid."}
+== [id] in bad -> 401 {"status":"error","message":"Token is invalid."}
+== [id] unknown key -> 401 {"status":"error","message":"Token is invalid."}
+== [id] empty -> 401 {"status":"error","message":"Token is invalid."}

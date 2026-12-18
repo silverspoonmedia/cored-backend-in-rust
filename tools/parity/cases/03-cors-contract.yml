@@ -1,0 +1,23 @@
+name: cors-contract
+surface: api
+description: >
+  CORS is decided by the request, not by a global shortcut. With no `Origin` the
+  response carries no `Access-Control-*` header at all (`isCorsRequest()` is
+  false); an allowlisted `Origin` gets the credentialed pair and the exposed
+  `Content-Disposition`; a foreign `Origin` gets nothing. A wildcard, a
+  credentials header on a same-origin call, or an echoed stranger are all the
+  same defect: the allowlist stopped deciding.
+steps:
+  - method: GET
+    path: /api/v1/currencies
+    expect_status: 401
+  - method: GET
+    path: /api/v1/currencies
+    headers:
+      Origin: http://localhost:5173
+    expect_status: 401
+  - method: GET
+    path: /api/v1/currencies
+    headers:
+      Origin: https://attacker.example
+    expect_status: 401

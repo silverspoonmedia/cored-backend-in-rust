@@ -1,0 +1,73 @@
+name: identity-surface-guard
+surface: api
+description: >
+  F1g ports the identity hub (users, roles, permissions, OAuth accounts, the RBAC ladder,
+  `UserPolicy`, the two requests and the two resources). Every one of its routes sits behind
+  PHP's `auth:api` + the `permission:*` gate, so the answer an unauthenticated caller sees is
+  the guard's, and the port must match it byte for byte — including the 401 split on whether
+  a credential was presented.
+
+  The bodies behind those gates are proven in `crates/core-platform/tests/identity.rs`
+  (`UserPolicy`, `UserManagementService`, `LookupService`, `DatabaseRbac`) and pinned beside
+  them by the units in `crates/core-platform/src/identity` (`requests`,
+  `resources`, `role`, `models`). The JWT guard that replaces the placeholder middleware, and
+  the handlers that call these services, arrive with F1h/F7 — `route-lock` keeps those rows
+  as named debt until they land.
+steps:
+  - method: GET
+    route: api/v1/users
+    path: /api/v1/users
+    expect_status: 401
+  - method: POST
+    route: api/v1/users
+    path: /api/v1/users
+    json:
+      name: Sari
+      email: sari@example.com
+      password: secret-pass
+      password_confirmation: secret-pass
+      role: User
+    expect_status: 401
+  - method: GET
+    route: api/v1/users/assignable-roles
+    path: /api/v1/users/assignable-roles
+    expect_status: 401
+  - method: GET
+    route: api/v1/lookups/users
+    path: /api/v1/lookups/users?q=ayu&page=1&per_page=10
+    expect_status: 401
+  - method: GET
+    route: api/v1/lookups/roles
+    path: /api/v1/lookups/roles?q=admin
+    expect_status: 401
+  - method: GET
+    route: api/v1/admin/ping
+    path: /api/v1/admin/ping
+    headers:
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: GET
+    route: api/v1/profile/connections
+    path: /api/v1/profile/connections
+    expect_status: 401
+  - method: DELETE
+    route: api/v1/profile/connections/{oauth_provider}
+    path: /api/v1/profile/connections/discord
+    headers:
+      Authorization: Bearer expired-token
+    expect_status: 401
+  - method: POST
+    route: api/v1/profile/connections/{oauth_provider}/sync
+    path: /api/v1/profile/connections/discord/sync
+    headers:
+      Authorization: Bearer expired-token
+    expect_status: 401
+# `users/{user}` is the one row the placeholder guard cannot reproduce yet: PHP's route-model
+# binding resolves the id *before* `auth:api`, so a missing user answers `404 User not found.`
+# while an existing one answers the guard's `401`. The Rust handler cannot bind a row while no
+# store is wired into the router (F7), so the three rows stay owed rather than asserted on the
+# wrong ordering.
+pending:
+  - GET /api/v1/users/{user}
+  - PUT|PATCH /api/v1/users/{user}
+  - DELETE /api/v1/users/{user}
